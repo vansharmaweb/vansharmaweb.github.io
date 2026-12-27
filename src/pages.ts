@@ -17,7 +17,7 @@ export const pageDescriptions: Record<keyof typeof pages, string> = {
   about: 'Get to know Vansh Sharma, a computer science student at PSIT Kanpur, and try a reconstruction of his first HTML page.',
   unreleased: 'A look at what Vansh Sharma is exploring next, and an invitation to collaborate.',
   contact: 'Contact Vansh Sharma about internships, software projects, and collaborations.',
-  privacy: 'How Vansh Sharma’s portfolio handles email drafts, local preferences, and third-party links.',
+  privacy: 'How Vansh Sharma’s portfolio handles email drafts, Classic visitor and heart counts, and third-party links.',
   'release-room': 'The Release Room: an editorial portfolio of projects, field notes, and experiments by Vansh Sharma.',
   'vajranet-offline': 'A fictional incident page about the VajraNet competition demo, not a live service status report.',
 }

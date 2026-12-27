@@ -578,11 +578,11 @@ function Footer({ route }: { route: string }) {
 function Privacy() {
   const sections = [
     ['Contact', 'The contact forms open a draft in your email app. This site doesn’t receive or store the draft. If you send the email, its contents are used to respond to your message.'],
-    ['Local preferences', 'Classic saves your heart preference in your browser on this device. It is not sent to a server or used to count visitors. You can undo it on Classic or clear it in your browser settings.'],
+    ['Classic visitor and heart counts', 'On the live site, Classic stores a random identifier in your browser and sends it to Supabase to count that browser once and remember whether you left a heart. Classic does not ask for your name or email for these counts. You can remove your heart on Classic before clearing the identifier through your browser settings.'],
     ['Outside services', 'Google Fonts serves the typefaces, and the hosting provider may process routine request information when serving the site. Links to project demos, social profiles, and Buy Me a Coffee take you to other sites with their own privacy policies.'],
   ]
   return <section className={`${wrapper} pb-14`}>
-    <PageIntro label="Site information" title="Privacy." description="This portfolio is a static site. It doesn’t require an account or run an analytics tracker."/>
+    <PageIntro label="Site information" title="Privacy." description="This portfolio doesn’t require an account. Classic shows a shared count of visitors and hearts."/>
     <div className="mt-8 grid max-w-[70ch] gap-6">{sections.map(([title, copy]) => <section key={title}>
       <h2 className="font-display text-2xl font-bold">{title}</h2><p className="mt-2 text-base leading-relaxed text-soft">{copy}</p>
     </section>)}</div>

@@ -504,15 +504,15 @@
       color: var(--gold);
     }
     .likes-label {
-      font-size: 0.65rem;
+      font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.15em;
-      color: var(--text3);
+      color: var(--text2);
       font-weight: 700;
     }
     .likes-status-msg {
-      font-size: 0.8rem;
-      height: 20px;
+      font-size: 0.875rem;
+      min-height: 20px;
       color: var(--gold);
       margin-top: 0.5rem;
       font-weight: 500;
@@ -862,12 +862,23 @@
 
     /* ─── ENHANCED RESPONSIVE MEDIA QUERIES ─── */
     @media(max-width: 900px) {
-      .nav-btn.outline, .nav-btn:not(.outline) {
+      #nav .nav-links, #nav .nav-btn {
         display: none;
       }
       .mobile-menu-btn {
         display: inline-flex;
+        width: 44px;
+        height: 44px;
       }
+      .mobile-drawer-close {
+        min-width: 44px;
+        min-height: 44px;
+        flex-shrink: 0;
+        justify-content: center;
+      }
+      .mobile-nav-links a, .mobile-drawer-actions a {min-height:44px;}
+      .mobile-drawer-header .nav-logo {min-width:0;overflow-wrap:anywhere;}
+      .nav-crest {flex-shrink:0;}
     }
 
     @media(max-width: 640px) {
@@ -904,7 +915,21 @@
     .skip-link:focus{transform:none;}
     .clink-val{overflow-wrap:anywhere;}
     @media(max-width:640px){
+      .about-grid,.attr-grid,.direct-msg-grid,.quest-list,.quest-card{grid-template-columns:minmax(0,1fr);}
       .skills-grid,.contact-links-grid{grid-template-columns:minmax(0,1fr)!important;}
+      .section,.mobile-drawer,.ai-msg-bubble{overflow-wrap:anywhere;}
+      .char-card,.quest-body,.direct-msg-card,.support-card{padding:clamp(1rem,5vw,1.5rem);}
+      .char-header,.char-stat-row{gap:.75rem;}
+      .csr-val{text-align:right;}
+      .hero-title,.hero-eyebrow,.hero-cta{max-width:100%;}
+      .hero-eyebrow::before,.hero-eyebrow::after{width:clamp(12px,6vw,40px);}
+      .hero-cta a{max-width:100%;padding-inline:1.2rem;}
+      .clink-meta,.form-group,.ai-input-bar input{min-width:0;}
+      .clink-val{white-space:normal;}
+      .form-input,.form-select,.form-textarea,.ai-input-bar input{font-size:1rem;}
+      .foot-container,.foot-links{justify-content:center!important;}
+      .foot-links{gap:.25rem 1rem;}
+      .foot-links a{display:inline-flex;align-items:center;min-height:44px;}
     }
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
@@ -1275,20 +1300,21 @@
     <p class="section-eyebrow rev">04 — Support the Quest</p>
   </div>
   <h2 class="section-title rev d1" style="text-align: center;">Leave a Heart</h2>
-  <p class="section-sub rev d2" style="text-align: center; margin: 0 auto 3rem;">If you enjoyed exploring my quests and arsenal, leave a heart. Your choice is saved only on this device.</p>
+  <p class="section-sub rev d2" style="text-align: center; margin: 0 auto 3rem;">If you enjoyed exploring my quests and arsenal, leave a heart. The total is shared across visitors; this browser remembers which heart is yours.</p>
 
   <div class="glass-card support-card rev d3">
     <div class="like-button-container">
-      <button class="like-btn" id="like-btn" aria-label="Heart this portfolio" aria-pressed="false">
+      <button class="like-btn" id="like-btn" type="button" aria-label="Heart this portfolio" aria-pressed="false" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
         </svg>
       </button>
     </div>
     <div class="likes-counter-wrapper">
-      <span class="likes-count" id="likes-count">Not saved</span>
-      <span class="likes-label">On this device</span>
-      <span class="likes-status-msg" id="likes-status-msg" role="status"></span>
+      <span class="likes-count" id="likes-count">—</span>
+      <span class="likes-label">Hearts</span>
+      <span class="visitor-badge" style="color:var(--text1);font-size:.875rem;">Visitors <strong id="visitor-count">—</strong></span>
+      <span class="likes-status-msg visible" id="likes-status-msg" role="status">Loading shared counts…</span>
     </div>
   </div>
 </section>
@@ -1536,30 +1562,77 @@ const revObs = new IntersectionObserver(entries=>{
 },{threshold:0.1, rootMargin: "0px 0px -50px 0px"});
 document.querySelectorAll('.rev,.revl,.revr').forEach(el=>revObs.observe(el));
 
-/* ─── DEVICE-LOCAL HEART ─── */
+/* ─── SHARED CLASSIC COUNTS ─── */
 (function() {
   const button = document.getElementById('like-btn');
   const label = document.getElementById('likes-count');
+  const visitors = document.getElementById('visitor-count');
   const status = document.getElementById('likes-status-msg');
-  let liked = false;
-  try { liked = localStorage.getItem('portfolio_liked') === 'true'; } catch {}
-  function paint() {
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (location.origin !== 'https://vansharma.is-a.dev') {
+    status.textContent = 'Shared counts are available on the live site.';
+    return;
+  }
+  let browserId;
+  let liked;
+  let config;
+  try {
+    const key = 'classic_counter_id';
+    browserId = localStorage.getItem(key);
+    if (!uuid.test(browserId || '')) {
+      browserId = crypto.randomUUID();
+      localStorage.setItem(key, browserId);
+    }
+  } catch {
+    status.textContent = 'Shared counts require browser storage.';
+    return;
+  }
+  async function sync(next) {
+    if (!config) {
+      const settings = await fetch('./counter-config.json', { signal: AbortSignal.timeout(5000) });
+      if (!settings.ok) throw new Error('Counters unavailable');
+      config = await settings.json();
+    }
+    const headers = { 'Content-Type': 'application/json', apikey: config.publicKey };
+    if (!config.publicKey.startsWith('sb_publishable_')) headers.Authorization = `Bearer ${config.publicKey}`;
+    const response = await fetch(config.endpoint, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ p_browser: browserId, p_heart: next }),
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) throw new Error('Counters unavailable');
+    const data = await response.json();
+    if (typeof data.liked !== 'boolean' || !/^\d+$/.test(data.hearts) || !/^\d+$/.test(data.visits)) {
+      throw new Error('Invalid counts');
+    }
+    liked = data.liked;
     button.classList.toggle('liked', liked);
     button.setAttribute('aria-pressed', String(liked));
-    label.textContent = liked ? 'Saved' : 'Not saved';
+    label.textContent = BigInt(data.hearts).toLocaleString();
+    visitors.textContent = BigInt(data.visits).toLocaleString();
   }
-  button.addEventListener('click', () => {
-    liked = !liked;
-    paint();
+  button.addEventListener('click', async () => {
+    const next = typeof liked === 'boolean' ? !liked : null;
+    button.disabled = true;
+    status.textContent = next === null ? 'Loading shared counts…' : 'Saving your choice…';
     try {
-      localStorage.setItem('portfolio_liked', String(liked));
-      status.textContent = liked ? 'Heart saved on this device.' : 'Heart removed.';
+      await sync(next);
+      status.textContent = liked ? 'Heart saved.' : next === null ? '' : 'Heart removed.';
     } catch {
-      status.textContent = liked ? 'Heart saved for this visit only.' : 'Heart removed.';
+      liked = undefined;
+      status.textContent = 'Couldn’t confirm your choice. Tap the heart to refresh.';
+    } finally {
+      button.disabled = false;
     }
-    status.classList.add('visible');
   });
-  paint();
+  sync(null).then(() => {
+    status.textContent = liked ? 'Heart saved.' : '';
+  }).catch(() => {
+    status.textContent = 'Counts are unavailable. Tap the heart to retry.';
+  }).finally(() => {
+    button.disabled = false;
+  });
 })();
 
 /* ─── ENHANCEMENT: ACCENT THEME SWITCHER ─── */

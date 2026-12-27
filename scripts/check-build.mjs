@@ -34,7 +34,7 @@ for (const [file, title] of errors) {
   assert.ok(html.includes(`<title>${title} | Vansh Sharma</title>`), `${file} has the wrong title`)
   assert.ok(html.includes('name="robots" content="noindex'), `${file} should not be indexed`)
 }
-assert.ok(read('privacy/index.html').includes('local preferences'), 'Privacy metadata is missing')
+assert.ok(read('privacy/index.html').includes('Classic visitor and heart counts'), 'Privacy metadata is missing')
 for (const route of ['work', 'field-notes']) {
   assert.deepEqual(readdirSync(new URL(`${route}/`, output)), ['index.html'], `${route} should not have nested pages`)
 }
@@ -46,9 +46,56 @@ assert.ok(classic.includes('href="../Vansh-Sharma.pdf"'), 'Classic is missing it
 assert.ok(classic.includes('aria-label="Portfolio themes"'), 'Classic is missing its theme navigation')
 assert.ok(classic.includes('name="robots" content="noindex'), 'Classic is an alternate view and should not be indexed')
 assert.ok(!/DEFAULT_GROQ_KEY|countapi\.mileshilliard|api\.web3forms/.test(classic), 'An obsolete browser-side integration shipped')
+assert.ok(classic.includes('id="visitor-count"'), 'Classic is missing its visitor count')
+assert.doesNotMatch(classic, /PORTFOLIO_COUNTER_DATABASE_URL|postgres(?:ql)?:\/\//)
 for (const [, script] of classic.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) {
   new Script(script, { filename: 'classic/index.html' })
 }
+
+const counterSource = classic.match(/\/\* ─── SHARED CLASSIC COUNTS ─── \*\/([\s\S]*?)\n\/\* ─── /)?.[1]
+assert.ok(counterSource, 'Classic is missing its shared counter script')
+const counterConfig = JSON.parse(read('classic/counter-config.json'))
+assert.match(counterConfig.endpoint, /^https:\/\/[a-z]+\.supabase\.co\/rest\/v1\/rpc\/classic_portfolio_counters$/)
+if (!counterConfig.publicKey.startsWith('sb_publishable_')) {
+  const claims = JSON.parse(Buffer.from(counterConfig.publicKey.split('.')[1], 'base64url').toString())
+  assert.equal(claims.role, 'anon', 'Classic may ship only a public Supabase key')
+}
+const elements = new Map(['like-btn', 'likes-count', 'visitor-count', 'likes-status-msg'].map(id => [id, {}]))
+const button = elements.get('like-btn')
+let click
+button.addEventListener = (_, handler) => { click = handler }
+button.classList = { toggle() {} }
+button.setAttribute = (name, value) => { button[name] = value }
+const storage = new Map()
+const requests = []
+const context = {
+  document: { getElementById: id => elements.get(id) },
+  location: { origin: domain },
+  localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
+  AbortSignal,
+  crypto: { randomUUID: () => 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' },
+  fetch: async (url, options) => {
+    if (url === './counter-config.json') return { ok: true, json: async () => counterConfig }
+    assert.equal(url, counterConfig.endpoint)
+    assert.ok(options.headers.apikey === counterConfig.publicKey)
+    const body = JSON.parse(options.body)
+    requests.push(body)
+    return { ok: true, json: async () => ({ visits: '2', hearts: body.p_heart ? '1' : '0', liked: body.p_heart === true }) }
+  },
+}
+const counterScript = new Script(counterSource)
+counterScript.runInNewContext(context)
+await new Promise(resolve => setImmediate(resolve))
+assert.equal(elements.get('visitor-count').textContent, '2')
+await click()
+assert.equal(elements.get('likes-count').textContent, '1')
+assert.equal(button['aria-pressed'], 'true')
+await click()
+assert.equal(button['aria-pressed'], 'false')
+assert.deepEqual(requests.map(({ p_heart }) => p_heart), [null, true, false])
+assert.equal(new Set(requests.map(({ p_browser }) => p_browser)).size, 1)
+counterScript.runInNewContext({ ...context, location: { origin: 'https://preview.example' } })
+assert.equal(requests.length, 3, 'Preview must not contact the counter endpoint')
 
 const robots = read('robots.txt')
 if (live) {
