@@ -1,0 +1,11 @@
+{
+  "title": "Vansh Sharma — Full-Stack Developer",
+  "description": "Vansh Sharma is a full-stack developer and computer science student in Kanpur, building campus software, live GPS tracking, and offline communication tools.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

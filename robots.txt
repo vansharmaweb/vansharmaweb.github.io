@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://vansharma.is-a.dev/sitemap.xml

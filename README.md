@@ -1,31 +1,32 @@
 # Vansh Sharma — Portfolio
 
-Personal single-page portfolio website with zero build step.
+The main portfolio lives at `/`, with projects at `/work/`, field notes at `/field-notes/`, and the blog at `/blog/`. The Release Room is at `/release-room/`, the original portfolio is at `/classic/`, and earlier concepts are at `/?concepts`.
 
 🌐 **Live Website:** [https://vansharma.is-a.dev](https://vansharma.is-a.dev)  
-📄 **Resume:** [Vansh-Sharma.pdf](Vansh-Sharma.pdf)
+📄 **Resume:** [Vansh-Sharma.pdf](public/Vansh-Sharma.pdf)
 
 ---
 
 ## Run Locally
 
-Serve the repository root with any static HTTP server:
-
 ```bash
-# Python
-python -m http.server 8000
-
-# Node.js
-npx serve .
+pnpm install
+pnpm dev
 ```
 
-Then open `http://localhost:8000`.
+Open the URL printed by Vite. `pnpm build` makes a non-indexable preview. `pnpm build:production` makes the custom-domain build for GitHub Pages, including its sitemap, canonical URLs, and 404 page.
+
+## Verify before deploying
+
+Run `pnpm install --frozen-lockfile`, `pnpm audit`, and `pnpm verify`. Verification checks both builds and leaves the production artifact in `dist/`. The GitHub Pages workflow uses this same verification command and publishes only after it passes. Keep Make preview builds separate from the custom-domain build.
+
+The contact forms open email drafts; the site does not send or store messages. Classic’s heart is a device-local preference, not a public popularity count.
 
 ---
 
 ## Optional Local AI Key
 
-Copy `env.example.js` to `env.js` (gitignored) and set `window.GROQ_API_KEY` to configure the Groq API key locally for the AI assistant widget.
+For local use only, copy `env.example.js` to `env.js` at the repository root (gitignored) and set `window.GROQ_API_KEY` to configure the Classic portfolio’s assistant widget. Do not publish this file.
 
 ---
 
