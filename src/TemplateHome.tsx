@@ -318,7 +318,7 @@ export default function TemplateHome({ work, milestones, socials, resume, email,
     <footer className="border-t border-[#dedad2] bg-white">
       <div className={`${wrap} flex flex-wrap items-center justify-between gap-x-5 gap-y-1 py-3 text-sm text-[#48506e]`}>
         <p>© {new Date().getFullYear()} Vansh Sharma · Layout inspired by <a className="underline underline-offset-4" href="https://www.tim-gesemann.dev/" {...out}>Tim Gesemann</a></p>
-        <div className="flex flex-wrap gap-x-5"><PortfolioThemeNav base={base} current="main" linkClass={textLink}/><a className={textLink} href={`${base}privacy/`}>Privacy</a><a className={textLink} href={resume} {...out}>Résumé</a></div>
+        <div className="flex flex-wrap gap-x-5"><PortfolioThemeNav base={base} current="main" linkClass={textLink}/><a className={textLink} href={`${base}privacy/`}>Privacy</a><a className={textLink} href={resume} {...out}>Résumé</a><a className={`${textLink} font-mono text-[#48506e] hover:text-[#a63c2b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a63c2b]`} href="https://vanshvault.pages.dev/" aria-label="Psst… visit Vansh’s vault">Psst…</a></div>
       </div>
     </footer>
   </div>
