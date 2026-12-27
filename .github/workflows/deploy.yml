@@ -24,15 +24,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Stage static site
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Verify and build static site
         run: |
-          mkdir -p _site
-          cp index.html Vansh-Sharma.pdf CNAME robots.txt sitemap.xml _site/
+          pnpm install --frozen-lockfile
+          pnpm verify
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./_site
+          path: ./dist
 
       - name: Deploy to GitHub Pages
         id: deployment
