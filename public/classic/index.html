@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="google-site-verification" content="I7VR4enk2a1eT8QELixRDLPoB2EEzktnkEoBv2ym96A" />
+  <title>Vansh Sharma — Full-Stack Developer & Software Engineer</title>
+  <meta name="description" content="Portfolio of Vansh Sharma — Full-Stack Developer, Software Engineer, and Innovator building production software."/>
+  <meta name="keywords" content="Vansh Sharma, Vansh, Sharma, Developer, Full-Stack Developer, Software Engineer, Web Developer, Innovator, Programmer, Portfolio"/>
+  <meta name="author" content="Vansh Sharma"/>
+  <meta name="robots" content="noindex, follow"/>
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Vansh Sharma — Full-Stack Developer & Software Engineer"/>
+  <meta property="og:description" content="Portfolio of Vansh Sharma — Full-Stack Developer, Software Engineer, and Innovator building production software."/>
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Vansh Sharma — Full-Stack Developer & Software Engineer"/>
+  <meta name="twitter:description" content="Portfolio of Vansh Sharma — Full-Stack Developer, Software Engineer, and Innovator building production software."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23FFB800'/><text x='50' y='68' font-family='Outfit, sans-serif' font-size='55' font-weight='bold' fill='%23050A15' text-anchor='middle'>VS</text></svg>"/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    :root{
+      --bg:        #050A15;
+      --bg2:       rgba(10, 17, 40, 0.5);
+      --bg3:       rgba(18, 30, 63, 0.6);
+      --border:    rgba(255, 255, 255, 0.08);
+      --border2:   rgba(255, 184, 0, 0.3);
+      --gold:      #FFB800;
+      --gold2:     #FF8236;
+      --gold-dim:  rgba(255, 184, 0, 0.1);
+      --gold-glow: rgba(255, 184, 0, 0.3);
+      --text1:     #FFFFFF;
+      --text2:     #94A3B8;
+      --text3:     #475569;
+      --red:       #FF4422;
+      --green:     #10B981;
+      --heading:   'Outfit', sans-serif;
+      --inter:     'Inter', sans-serif;
+      --mono:      'JetBrains Mono', monospace;
+      --r:         12px;
+    }
+
+    html{scroll-behavior:smooth;overflow-x:hidden;}
+    body{
+      background:var(--bg);
+      color:var(--text1);
+      font-family:var(--inter);
+      overflow-x:hidden;
+      line-height:1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:var(--bg);}
+    ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+    /* ─── GLOW BLOBS ─── */
+    .glow-blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);opacity:0.6;}
+    
+    /* ─── FIREFLIES BG ─── */
+    #stars-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.8;}
+
+    /* ─── PROGRESS BAR ─── */
+    #pbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:300;box-shadow:0 0 15px var(--gold-glow);border-radius:0 2px 2px 0;}
+
+    /* ─── NAV ─── */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:200;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1.5rem 6vw;
+      transition:all .4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    nav.stuck{
+      padding:1rem 6vw;
+      background:rgba(5, 10, 21, 0.8);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    }
+    .nav-logo{
+      font-family:var(--heading);font-size:1.1rem;letter-spacing:.05em;font-weight:700;
+      color:var(--text1);text-decoration:none;display:flex;align-items:center;gap:12px;
+    }
+    .nav-crest{
+      width:40px;height:40px;background:linear-gradient(135deg, var(--gold), var(--gold2));
+      border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      font-family:var(--heading);font-weight:900;font-size:1.1rem;letter-spacing:-0.05em;color:var(--bg);
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+    .nav-links{display:flex;gap:2.5rem;list-style:none;}
+    .nav-links a{
+      font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;
+      color:var(--text2);text-decoration:none;transition:color .2s;font-family:var(--mono);
+    }
+    .nav-links a:hover{color:var(--gold);text-shadow: 0 0 10px var(--gold-glow);}
+    
+    .nav-actions { display: flex; gap: 1rem; align-items: center; }
+    .nav-btn{
+      font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+      font-weight:600;padding:.6rem 1.4rem;
+      border:1px solid var(--gold);color:var(--gold);
+      text-decoration:none;border-radius:6px;transition:all .3s ease;
+      background: var(--gold-dim);
+    }
+    .nav-btn:hover{background:var(--gold);color:var(--bg);box-shadow: 0 0 20px var(--gold-glow);transform:translateY(-2px);}
+    .nav-btn.outline { background: transparent; border-color: var(--border); color: var(--text1); }
+    .nav-btn.outline:hover { background: rgba(255,255,255,0.1); border-color: var(--text2); transform: translateY(-2px); box-shadow: none;}
+
+    /* ─── HERO ─── */
+    #hero{
+      position:relative;min-height:100vh;
+      display:flex;flex-direction:column;justify-content:center;align-items:center;
+      text-align:center;padding:8rem 5vw 6rem;
+      z-index:1;
+    }
+    .hero-eyebrow{
+      font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--text2);margin-bottom:1.5rem;
+      opacity:0;animation:fadeUp .6s .1s ease forwards;
+      display:flex;align-items:center;gap:1rem;
+      font-weight: 500;
+    }
+    .hero-eyebrow::before,.hero-eyebrow::after{content:'';width:40px;height:1px;background:var(--border2);opacity:.8;}
+    .hero-title{
+      font-family:var(--heading);font-size:clamp(4rem,10vw,10rem);
+      font-weight:900;line-height:0.9;letter-spacing:-.02em;
+      margin-bottom:1.5rem;
+      opacity:0;animation:fadeUp .8s .2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      text-shadow: 0 0 40px rgba(255, 184, 0, 0.15);
+    }
+    .hero-title span.glow{
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      filter: drop-shadow(0px 0px 15px rgba(255, 184, 0, 0.3));
+    }
+    .hero-subtitle{
+      font-size:1.15rem;color:var(--text2);max-width:600px;margin:0 auto 3rem;
+      line-height:1.8;font-weight:400;
+      opacity:0;animation:fadeUp .6s .4s ease forwards;
+    }
+    .hero-subtitle strong{color:var(--text1);font-weight:600;}
+    
+    .hero-cta{
+      display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+      opacity:0;animation:fadeUp .6s .55s ease forwards;
+    }
+    .btn-gold{
+      padding:.9rem 2.2rem;background:linear-gradient(135deg, var(--gold), var(--gold2));color:var(--bg);
+      font-family:var(--mono);font-size:.75rem;font-weight:700;
+      letter-spacing:.12em;text-transform:uppercase;
+      text-decoration:none;border-radius:6px;transition:all .3s ease;
+      box-shadow: 0 4px 15px var(--gold-glow);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 30px var(--gold-glow); filter: brightness(1.1);}
+    
+    .btn-outline{
+      padding:.9rem 2.2rem;background:rgba(255,255,255,0.03);color:var(--text1);
+      font-family:var(--mono);font-size:.75rem;font-weight:600;
+      letter-spacing:.12em;text-transform:uppercase;backdrop-filter: blur(10px);
+      text-decoration:none;border:1px solid var(--border);border-radius:6px;transition:all .3s ease;
+    }
+    .btn-outline:hover{background:rgba(255,255,255,0.08);border-color:var(--text2);transform:translateY(-2px);}
+
+    .scroll-cue{
+      position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
+      font-family:var(--mono);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--text3);display:flex;flex-direction:column;align-items:center;gap:.8rem;
+      opacity:0;animation:fadeIn 1s 1.3s ease forwards;font-weight: 600;
+    }
+    .scroll-cue svg{
+      width: 20px; height: 20px; stroke: var(--gold); stroke-width: 2; fill: none;
+      animation: bounce 2s infinite ease-in-out;
+    }
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+    /* ─── SECTION SHELL ─── */
+    .section{position:relative;z-index:1;padding:8rem 6vw;}
+    .section::before{
+      content:'';position:absolute;top:0;left:5vw;right:5vw;height:1px;
+      background:linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+    .section-eyebrow{
+      font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem;font-weight:600;
+    }
+    .section-eyebrow::before{content:'';width:30px;height:2px;background:var(--gold);opacity:.6;border-radius:2px;}
+    .section-title{
+      font-family:var(--heading);font-size:clamp(2.5rem,4vw,3.5rem);
+      font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:.8rem;
+    }
+    .section-sub{font-size:1.05rem;color:var(--text2);line-height:1.8;margin-bottom:4rem;max-width:600px;}
+
+    .skill-tag{
+      padding: .6rem 1.2rem; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); border-radius: 8px;
+      font-family: var(--mono); font-size: .75rem; color: var(--text1);
+      transition: all .3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      display: flex; align-items: center; gap: .5rem;
+      font-weight: 500; letter-spacing: 0.05em;
+    }
+    .skill-tag:hover{
+      background: var(--gold-dim); border-color: var(--gold); color: var(--gold);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3), 0 0 15px var(--gold-glow);
+    }
+
+    /* ─── GLASSMORPHISM UTILS ─── */
+    .glass-card{
+      background: var(--bg2);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-card::before{
+      content:'';position:absolute;inset:0;background:linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);pointer-events:none;
+    }
+
+    /* ─── CHARACTER SHEET (ABOUT) ─── */
+    .about-grid{
+      display:grid;grid-template-columns:1fr 380px;gap:4rem;align-items:start;
+    }
+    .char-card{
+      padding: 2rem;
+    }
+    .char-header{
+      display:flex;align-items:center;gap:1.5rem;margin-bottom: 2rem;
+    }
+    .char-avatar{
+      width:70px;height:70px;background:linear-gradient(135deg, var(--gold), var(--gold2));border-radius:16px;
+      display:flex;align-items:center;justify-content:center;
+      font-family:var(--heading);font-weight:900;font-size:2rem;color:var(--bg);
+      flex-shrink:0;box-shadow:0 0 30px var(--gold-glow);
+    }
+    .char-name{font-family:var(--heading);font-size:1.4rem;font-weight:800;letter-spacing:0.02em;}
+    .char-class{font-family:var(--mono);font-size:.65rem;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin-top:.3rem;}
+    
+    .char-stat-row{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,0.05);
+      font-size:.9rem;
+    }
+    .char-stat-row:last-child{border-bottom:none;padding-bottom:0;}
+    .csr-label{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);font-weight:600;}
+    .csr-val{color:var(--text1);font-weight:500;}
+    .csr-val.gold{color:var(--gold);font-weight:600;text-shadow: 0 0 10px var(--gold-dim);}
+
+    .about-text p{font-size:1.05rem;color:var(--text2);line-height:1.8;margin-bottom:1.5rem;}
+    .about-text p strong{color:var(--text1);font-weight: 600;}
+
+    .attr-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem;}
+    .attr-item{
+      background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:8px;
+      padding:1.2rem;display:flex;align-items:flex-start;gap:1rem;
+      transition:all .3s;
+    }
+    .attr-item:hover{border-color:var(--border2);background:var(--gold-dim);transform:translateY(-2px);}
+    .attr-icon{width: 20px; height: 20px; color: var(--gold); flex-shrink: 0;}
+    .attr-text{font-size:.9rem;color:var(--text1);line-height:1.5;font-weight:500;}
+
+    /* ─── SKILLS ─── */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:2rem;}
+    .skill-category{margin-bottom:1rem;}
+    .skill-cat-title{
+      font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+      color:var(--gold);margin-bottom:1.5rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);
+    }
+    .skill-item{margin-bottom:1.2rem;}
+    .skill-label{
+      display:flex;justify-content:space-between;
+      font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;
+      text-transform:uppercase;color:var(--text1);margin-bottom:.5rem;
+    }
+    .skill-pct{color:var(--gold2);}
+    .skill-track{height:4px;background:rgba(255,255,255,0.05);border-radius:2px;overflow:hidden;}
+    .skill-fill{
+      height:100%;width:0%;
+      background:linear-gradient(90deg,var(--gold),var(--gold2));
+      border-radius:2px;transition:width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+    .skill-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;}
+    .stag{
+      font-family:var(--mono);font-size:.65rem;padding:.3rem .8rem;
+      border:1px solid var(--border);border-radius:4px;color:var(--text2);
+      background:rgba(255,255,255,0.03);transition:all .2s;cursor:default;
+    }
+    .stag:hover{border-color:var(--gold);color:var(--gold);background:rgba(255,184,0,0.1);transform:translateY(-2px);}
+
+    /* ─── QUESTS (PROJECTS) ─── */
+    .quest-list{display:grid;grid-template-columns:1fr;gap:2rem;}
+    .quest-card{
+      display:grid;grid-template-columns:140px 1fr;
+      transition:all .4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .quest-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.5), 0 0 20px var(--gold-dim);}
+
+    .quest-num{
+      background:rgba(0,0,0,0.2);
+      border-right:1px solid var(--border);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;
+      padding:2rem 1rem;position: relative;
+    }
+    .quest-icon{
+      width: 54px; height: 54px; color: var(--gold); filter: drop-shadow(0 0 8px var(--gold-glow));
+    }
+    .qn-label{font-family:var(--mono);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);font-weight:700;text-align:center;}
+
+    .quest-body{padding:2.5rem;}
+    .quest-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.5rem;}
+    .quest-name{font-family:var(--heading);font-size:1.6rem;font-weight:800;color:var(--text1);letter-spacing:-0.01em;}
+    
+    .quest-badge{
+      display:flex;align-items:center;gap:.5rem;flex-shrink:0;
+      font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+      padding:.3rem .8rem;border-radius:4px;
+    }
+    .badge-live{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:var(--green);}
+    .badge-live::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse-g 2s infinite;box-shadow: 0 0 10px var(--green);}
+    .badge-wip{background:rgba(255,184,0,.1);border:1px solid rgba(255,184,0,.3);color:var(--gold);}
+    .badge-built{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--text2);}
+
+    @keyframes pulse-g{0%,100%{opacity:1}50%{opacity:0.5}}
+
+    .quest-sub{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:1rem;font-weight:600;}
+    .quest-desc{font-size:1.05rem;color:var(--text2);line-height:1.7;margin-bottom:1.5rem;}
+
+    .quest-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom: 2rem;}
+    .qp{
+      font-family:var(--mono);font-size:.6rem;letter-spacing:0.05em;padding:.3rem .8rem;
+      background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:4px;color:var(--text2);
+      transition:all .2s;font-weight:600;
+    }
+    .quest-card:hover .qp{border-color:rgba(255,255,255,0.15);color:var(--text1);background:rgba(255,255,255,0.08);}
+    
+    .quest-links{display:flex;gap:1.5rem;border-top: 1px solid var(--border); padding-top: 1.5rem;flex-wrap: wrap;}
+    .ql{
+      font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:0.05em;
+      color:var(--text1);text-decoration:none;transition:all .2s;
+      display:flex;align-items:center;gap:8px;
+    }
+    .ql:hover{color:var(--gold);text-shadow: 0 0 10px var(--gold-glow);}
+    .ql.primary{color:var(--gold);}
+    .ql svg{width: 18px; height: 18px;}
+
+    /* ─── CONTACT ─── */
+    .contact-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+    }
+    .clink-list{display:flex;flex-direction:column;gap:1rem;}
+    .clink{
+      display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.5rem;
+      text-decoration:none;transition:all .3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .clink:hover{border-color:var(--border2);background:var(--gold-dim);transform:translateX(8px);}
+    .clink-icon{
+      width:48px;height:48px;background:rgba(0,0,0,0.3);border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      color:var(--gold);flex-shrink:0;transition:all .3s;
+      border:1px solid var(--border);
+    }
+    .clink:hover .clink-icon{background:var(--gold);color:var(--bg);box-shadow: 0 0 20px var(--gold-glow);transform: scale(1.1);}
+    .clink-icon svg{width: 24px; height: 24px; stroke-width: 1.5;}
+    
+    .clink-meta{flex:1; overflow: hidden;}
+    .clink-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-bottom:.2rem;font-weight:700;}
+    .clink-val{font-size:1rem;font-weight:600;color:var(--text1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+    
+    /* ─── FOOTER ─── */
+    footer{
+      border-top:1px solid var(--border);padding:2rem 6vw;
+      display:flex;justify-content:space-between;align-items:center;
+      flex-wrap:wrap;gap:1.5rem;position:relative;z-index:1;
+      background: rgba(0,0,0,0.2);
+    }
+    .foot-copy{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;color:var(--text3);text-transform: uppercase;}
+    .foot-links{display:flex;gap:2rem;flex-wrap: wrap;}
+    .foot-links a{font-family:var(--mono);font-size:.65rem;font-weight:600;color:var(--text3);text-decoration:none;transition:color .2s;letter-spacing:.1em;text-transform: uppercase;}
+    .foot-links a:hover{color:var(--gold);}
+
+    /* ─── SCROLL REVEAL ─── */
+    .rev{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(0.2, 0.8, 0.2, 1);}
+    .revl{opacity:0;transform:translateX(-30px);transition:all .8s cubic-bezier(0.2, 0.8, 0.2, 1);}
+    .revr{opacity:0;transform:translateX(30px);transition:all .8s cubic-bezier(0.2, 0.8, 0.2, 1);}
+    .rev.vis,.revl.vis,.revr.vis{opacity:1;transform:none;}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:1024px){
+      .about-grid{grid-template-columns:1fr;}
+      .char-card{max-width: 500px; margin: 0 auto;}
+      .contact-grid{grid-template-columns:1fr; gap: 3rem;}
+    }
+    @media(max-width:768px){
+      .quest-card{grid-template-columns:1fr;}
+      .quest-num{flex-direction:row;padding:1.5rem;border-right:none;border-bottom:1px solid var(--border);justify-content:flex-start;}
+      .quest-body{padding: 1.5rem;}
+      .quest-top{flex-direction:column;align-items:flex-start;}
+    }
+    @media(max-width:640px){
+      nav{padding:1.2rem 5vw;}
+      .nav-links{display:none;}
+      .hero-title{font-size: 3.5rem;}
+      .attr-grid{grid-template-columns:1fr;}
+      footer{flex-direction:column;align-items:center;text-align:center;}
+    }
+
+    /* ─── SUPPORT SECTION ─── */
+    .support-card {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: visible;
+    }
+    .like-button-container {
+      position: relative;
+      display: inline-block;
+      margin: 1.5rem 0 2rem;
+    }
+    .like-btn {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 90px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      outline: none;
+      position: relative;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      padding: 0;
+    }
+    .like-btn svg {
+      width: 42px;
+      height: 42px;
+      color: var(--text2);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .like-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      border-color: rgba(255, 68, 34, 0.4);
+      box-shadow: 0 15px 30px rgba(255, 68, 34, 0.15);
+    }
+    .like-btn:hover svg {
+      color: var(--red);
+      transform: scale(1.1);
+    }
+    .like-btn.liked {
+      background: rgba(255, 68, 34, 0.1);
+      border-color: var(--red);
+      box-shadow: 0 0 30px rgba(255, 68, 34, 0.4);
+      animation: heart-pop 0.45s ease-out;
+    }
+    .like-btn.liked svg {
+      fill: url(#heart-grad);
+      color: var(--red);
+      filter: drop-shadow(0 0 8px rgba(255, 68, 34, 0.6));
+    }
+    @keyframes heart-pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+    .likes-counter-wrapper {
+      margin-top: 1rem;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--text2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .likes-count {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text1);
+      font-family: var(--heading);
+      letter-spacing: -0.02em;
+      transition: all 0.3s ease;
+    }
+    .likes-count.pulse {
+      transform: scale(1.2);
+      color: var(--gold);
+    }
+    .likes-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text3);
+      font-weight: 700;
+    }
+    .likes-status-msg {
+      font-size: 0.8rem;
+      height: 20px;
+      color: var(--gold);
+      margin-top: 0.5rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .likes-status-msg.visible {
+      opacity: 1;
+    }
+    .floating-heart {
+      position: absolute;
+      pointer-events: none;
+      font-size: 24px;
+      z-index: 100;
+      will-change: transform, opacity;
+      animation: float-up-fade var(--duration, 1.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    @keyframes float-up-fade {
+      0% {
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -150px))) scale(var(--scale, 1.2)) rotate(var(--rot, 20deg));
+        opacity: 0;
+      }
+    }
+
+    /* ─── ENHANCEMENT: THEME VARS & STATUS BADGE ─── */
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0.35rem 0.85rem; background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 20px;
+      font-family: var(--mono); font-size: 0.65rem; color: #10B981; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .status-pulse {
+      width: 8px; height: 8px; background: #10B981; border-radius: 50%;
+      box-shadow: 0 0 10px #10B981; animation: status-pulse-anim 2s infinite ease-in-out;
+    }
+    @keyframes status-pulse-anim {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.4; }
+    }
+
+    .theme-switcher {
+      display: flex; align-items: center; gap: 6px; padding: 4px 8px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 20px;
+    }
+    .theme-dot {
+      width: 14px; height: 14px; border-radius: 50%; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+      border: 2px solid transparent;
+    }
+    .theme-dot:hover, .theme-dot.active { transform: scale(1.25); border-color: #fff; }
+    .theme-dot.gold { background: #FFB800; box-shadow: 0 0 6px rgba(255,184,0,0.5); }
+    .theme-dot.emerald { background: #10B981; box-shadow: 0 0 6px rgba(16,185,129,0.5); }
+    .theme-dot.cyan { background: #00F0FF; box-shadow: 0 0 6px rgba(0,240,255,0.5); }
+    .theme-dot.violet { background: #A855F7; box-shadow: 0 0 6px rgba(168,85,247,0.5); }
+
+    /* ─── ENHANCEMENT: QUEST FILTER BAR ─── */
+    .quest-filter-bar {
+      display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem;
+    }
+    .quest-filter-btn {
+      padding: 0.5rem 1.2rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 20px; font-family: var(--mono); font-size: 0.75rem; color: var(--text2);
+      cursor: pointer; transition: all 0.3s ease; font-weight: 500;
+    }
+    .quest-filter-btn:hover, .quest-filter-btn.active {
+      background: var(--gold-dim); border-color: var(--gold); color: var(--gold);
+      box-shadow: 0 0 15px var(--gold-glow); transform: translateY(-2px);
+    }
+
+    /* ─── DIRECT SEND MESSAGE FORM ─── */
+    .direct-msg-card {
+      background: var(--bg2); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border2); border-radius: var(--r); padding: 2.5rem;
+      text-align: left; position: relative; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      margin-bottom: 3rem;
+    }
+    .direct-msg-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem;
+    }
+    @media (max-width: 640px) { .direct-msg-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-label { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text2); font-weight: 600; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: 0.85rem 1.2rem; background: rgba(5, 10, 21, 0.7);
+      border: 1px solid var(--border); border-radius: 8px; color: var(--text1);
+      font-family: var(--inter); font-size: 0.9rem; transition: all 0.3s ease; outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold); box-shadow: 0 0 15px var(--gold-glow); background: rgba(10, 17, 40, 0.9);
+    }
+    .form-select option { background: #050A15; color: #fff; }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-submit-btn {
+      width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--gold), var(--gold2));
+      border: none; border-radius: 8px; color: var(--bg); font-family: var(--mono);
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+      box-shadow: 0 4px 20px var(--gold-glow);
+    }
+    .form-submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--gold-glow); filter: brightness(1.1); }
+    .form-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* ─── VISITORS COUNT BADGE ─── */
+    .visitor-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 0.4rem 1.2rem;
+      background: var(--bg2); border: 1px solid var(--border2); border-radius: 20px;
+      font-family: var(--mono); font-size: 0.75rem; color: var(--text2);
+      box-shadow: 0 0 15px var(--gold-dim); backdrop-filter: blur(10px);
+    }
+    .visitor-badge .v-icon { color: var(--gold); font-size: 1rem; }
+    .visitor-badge strong { color: var(--gold); font-weight: 700; }
+
+    /* ─── AI AGENT FLOATING CHATBOT ─── */
+    #ai-chat-trigger {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 25px var(--gold-glow); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    #ai-chat-trigger:hover { transform: scale(1.1) rotate(5deg); box-shadow: 0 10px 35px var(--gold-glow); }
+    #ai-chat-trigger .ai-pulse {
+      position: absolute; inset: -4px; border-radius: 50%;
+      border: 2px solid var(--gold); opacity: 0.6; animation: ai-ring-pulse 2s infinite ease-out;
+    }
+    @keyframes ai-ring-pulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    #ai-chat-trigger svg { width: 28px; height: 28px; color: var(--bg); stroke-width: 2.2; }
+    .ai-badge-dot {
+      position: absolute; top: 0; right: 0; width: 14px; height: 14px;
+      background: var(--green); border: 2px solid var(--bg); border-radius: 50%;
+    }
+
+    #ai-chat-window {
+      position: fixed; bottom: 6rem; right: 2rem; z-index: 1000;
+      width: 400px; max-width: calc(100vw - 2.5rem); height: 580px; max-height: calc(100vh - 8rem);
+      background: rgba(5, 10, 21, 0.95); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border2); border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      display: flex; flex-direction: column; overflow: hidden; opacity: 0; pointer-events: none;
+      transform: translateY(20px) scale(0.95); transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #ai-chat-window.open { opacity: 1; pointer-events: all; transform: translateY(0) scale(1); }
+
+    .ai-header {
+      padding: 1.2rem 1.5rem; background: rgba(10, 17, 40, 0.8);
+      border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;
+    }
+    .ai-avatar-box { display: flex; align-items: center; gap: 12px; }
+    .ai-avatar {
+      width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--bg); font-weight: 900; font-family: var(--heading); font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px var(--gold-glow);
+    }
+    .ai-title { font-family: var(--heading); font-size: 1rem; font-weight: 700; line-height: 1.2; }
+    .ai-sub { font-family: var(--mono); font-size: 0.65rem; color: var(--green); display: flex; align-items: center; gap: 5px; }
+    .ai-controls { display: flex; align-items: center; gap: 8px; }
+    .ai-btn-icon {
+      background: transparent; border: none; color: var(--text2); cursor: pointer; padding: 5px;
+      border-radius: 6px; transition: color 0.2s, background 0.2s; display: flex; align-items: center; justify-content: center;
+    }
+    .ai-btn-icon:hover { color: var(--gold); background: rgba(255,255,255,0.06); }
+    .ai-btn-icon.active { color: var(--gold); }
+
+    .ai-messages {
+      flex: 1; padding: 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;
+      scroll-behavior: smooth;
+    }
+    .ai-msg { display: flex; gap: 10px; max-width: 88%; animation: msg-appear 0.3s ease forwards; }
+    @keyframes msg-appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .ai-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+    .ai-msg-bubble {
+      padding: 0.85rem 1.1rem; border-radius: 14px; font-size: 0.85rem; line-height: 1.5;
+    }
+    .ai-msg.bot .ai-msg-bubble {
+      background: rgba(18, 30, 63, 0.7); border: 1px solid var(--border); color: var(--text1); border-top-left-radius: 2px;
+    }
+    .ai-msg.user .ai-msg-bubble {
+      background: linear-gradient(135deg, var(--gold), var(--gold2)); color: var(--bg); font-weight: 500; border-top-right-radius: 2px;
+    }
+    .ai-time { font-family: var(--mono); font-size: 0.6rem; color: var(--text3); margin-top: 4px; display: block; }
+    .ai-msg.user .ai-time { text-align: right; color: rgba(5,10,21,0.6); }
+
+    .ai-typing-indicator { display: flex; gap: 4px; padding: 0.5rem 0.8rem; align-items: center; }
+    .ai-typing-indicator span {
+      width: 6px; height: 6px; background: var(--gold); border-radius: 50%;
+      animation: ai-bounce 1.4s infinite ease-in-out both;
+    }
+    .ai-typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+    .ai-typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes ai-bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+    .ai-chips-wrapper {
+      padding: 0.6rem 1rem; border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .ai-chips-wrapper::-webkit-scrollbar { display: none; }
+    .ai-chip {
+      padding: 0.4rem 0.8rem; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 16px; font-family: var(--mono); font-size: 0.7rem; color: var(--text2);
+      white-space: nowrap; cursor: pointer; transition: all 0.2s ease;
+    }
+    .ai-chip:hover { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+
+    .ai-input-bar {
+      padding: 0.8rem 1rem; background: rgba(10, 17, 40, 0.9); border-top: 1px solid var(--border);
+      display: flex; gap: 8px; align-items: center;
+    }
+    .ai-input-bar input {
+      flex: 1; background: rgba(5, 10, 21, 0.8); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.7rem 1rem; color: var(--text1); font-family: var(--inter); font-size: 0.85rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    .ai-input-bar input:focus { border-color: var(--gold); }
+    .ai-send-btn {
+      width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--gold), var(--gold2));
+      border: none; color: var(--bg); cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s, box-shadow 0.2s; flex-shrink: 0;
+    }
+    .ai-send-btn:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--gold-glow); }
+    .ai-send-btn svg { width: 18px; height: 18px; stroke-width: 2.5; }
+  
+    /* ─── MOBILE HAMBURGER & DRAWER NAVIGATION ─── */
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin-left: 0.5rem;
+    }
+    .mobile-menu-btn:hover {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 300px;
+      max-width: 85vw;
+      background: rgba(5, 10, 21, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-left: 1px solid var(--border);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -15px 0 35px rgba(0, 0, 0, 0.6);
+      overflow-y: auto;
+    }
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+    
+    .mobile-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-drawer-close {
+      background: transparent;
+      border: none;
+      color: var(--text2);
+      font-size: 1.75rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+    }
+    .mobile-drawer-close:hover {
+      color: var(--gold);
+    }
+    
+    .mobile-status-container {
+      margin-bottom: 1.5rem;
+    }
+    
+    .mobile-nav-links {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 2rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .mobile-nav-links a {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      display: block;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .mobile-nav-links a:hover {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-color: var(--border2);
+      padding-left: 1.25rem;
+    }
+    
+    .mobile-drawer-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    
+    .mobile-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 1999;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-drawer-backdrop.open {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ─── ENHANCED RESPONSIVE MEDIA QUERIES ─── */
+    @media(max-width: 900px) {
+      .nav-btn.outline, .nav-btn:not(.outline) {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media(max-width: 640px) {
+      .status-badge {
+        display: none;
+      }
+      .hero-title {
+        font-size: clamp(2.5rem, 11vw, 4.2rem) !important;
+      }
+      .section-title {
+        font-size: clamp(2rem, 7vw, 2.75rem) !important;
+      }
+      .section {
+        padding: 5rem 5vw !important;
+      }
+      #hero {
+        padding: 6.5rem 5vw 4rem !important;
+      }
+      #ai-chat-window {
+        right: 1rem !important;
+        left: 1rem !important;
+        width: auto !important;
+        max-width: none !important;
+        bottom: 5rem !important;
+        height: 70vh !important;
+      }
+    }
+
+    #ai-chat-trigger[hidden]{display:none!important;}
+    .mobile-drawer:not(.open){visibility:hidden;}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:4px;}
+    section[id]{scroll-margin-top:5rem;}
+    .skip-link{position:fixed;top:1rem;left:1rem;z-index:3000;padding:.75rem;background:var(--bg);color:var(--gold);transform:translateY(-200%);}
+    .skip-link:focus{transform:none;}
+    .clink-val{overflow-wrap:anywhere;}
+    @media(max-width:640px){
+      .skills-grid,.contact-links-grid{grid-template-columns:minmax(0,1fr)!important;}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+      .hero-eyebrow,.hero-title,.hero-subtitle,.hero-cta,.scroll-cue,.rev,.revl,.revr{opacity:1!important;}
+      .rev,.revl,.revr{transform:none!important;}
+    }
+    .theme-links a[aria-current]{color:var(--gold);text-decoration:underline;text-underline-offset:.25em;}
+    .ai-msg-bubble{white-space:pre-wrap;}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Dynamic Glowing Orbs -->
+<div class="glow-blob" style="top:-10%;left:-10%;width:50vw;height:50vw;background:radial-gradient(circle, rgba(255,184,0,0.08), transparent 60%);"></div>
+<div class="glow-blob" style="top:40%;right:-20%;width:60vw;height:60vw;background:radial-gradient(circle, rgba(255,68,34,0.05), transparent 60%);"></div>
+<div class="glow-blob" style="bottom:-10%;left:20%;width:40vw;height:40vw;background:radial-gradient(circle, rgba(16,185,129,0.05), transparent 60%);"></div>
+
+<canvas id="stars-canvas"></canvas>
+<div id="pbar"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-crest">VS</div>
+    Vansh Sharma
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#quests">Projects</a></li>
+    <li><a href="#support">Support</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="../Vansh-Sharma.pdf" target="_blank" rel="noopener noreferrer" class="nav-btn outline">Resume</a>
+    <a href="mailto:vansharmaweb@gmail.com" class="nav-btn">Hire Me</a>
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu" aria-controls="mobile-drawer" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+  </div>
+</nav>
+
+  <!-- Mobile Slide-Out Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" inert>
+    <div class="mobile-drawer-header">
+      <a class="nav-logo" href="#hero" style="font-size: 1rem;">
+        <div class="nav-crest">VS</div>
+        <span>Vansh Sharma</span>
+      </a>
+      <button id="mobile-drawer-close" class="mobile-drawer-close" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="mobile-status-container">
+      <div class="status-badge" style="display:inline-flex;">
+        <span class="status-pulse"></span>
+        <span>Available for Internships</span>
+      </div>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="#about" class="mobile-nav-item">01 // About</a></li>
+      <li><a href="#skills" class="mobile-nav-item">02 // Skills</a></li>
+      <li><a href="#quests" class="mobile-nav-item">03 // Projects</a></li>
+      <li><a href="#support" class="mobile-nav-item">04 // Support</a></li>
+      <li><a href="#contact" class="mobile-nav-item">05 // Contact</a></li>
+    </ul>
+    <div class="mobile-drawer-actions">
+      <a class="nav-btn outline" href="../Vansh-Sharma.pdf" target="_blank" rel="noopener noreferrer" style="text-align:center; justify-content:center; display:flex;">View Resume [PDF] ↗</a>
+      <a class="nav-btn" href="mailto:vansharmaweb@gmail.com" style="text-align:center; justify-content:center; display:flex;">Hire Me / Email ✉</a>
+    </div>
+  </div>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
+
+
+<main id="main" tabindex="-1">
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">A New Quest Begins</div>
+  <h1 class="hero-title">Vansh<br><span class="glow">Sharma</span></h1>
+  <p class="hero-subtitle">
+    <strong>Full-Stack Developer</strong> & Innovator.<br/>
+    I build <strong>production software</strong> — turning complex problems into beautiful, functional digital realities.
+  </p>
+  <div class="hero-cta">
+    <a href="#quests" class="btn-gold">
+      View My Work
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="../Vansh-Sharma.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">View Resume</a>
+  </div>
+  
+  <div class="scroll-cue">
+    <span>Venture Forth</span>
+    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <p class="section-eyebrow rev">01 — Character Sheet</p>
+  <h2 class="section-title rev d1">The Developer Behind the Build</h2>
+  <p class="section-sub rev d2">Stats, attributes, and a brief lore entry.</p>
+
+  <div class="about-grid">
+    <div class="about-text rev">
+      <p>I'm a <strong>second-year B.Tech CS student</strong> at PSIT Kanpur, deeply passionate about software engineering and building products that users actually love.</p>
+      <p>My philosophy is simple: don't just write code; build ecosystems. From seamless frontend experiences to robust backend architectures and AI integrations, I handle the full spectrum of development.</p>
+
+      <div class="attr-grid">
+        <div class="attr-item rev">
+          <svg class="attr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <div class="attr-text">B.Tech CSE at PSIT Kanpur</div>
+        </div>
+        <div class="attr-item rev d1">
+          <svg class="attr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <div class="attr-text">Full-Stack Architecture & Design</div>
+        </div>
+        <div class="attr-item rev d2">
+          <svg class="attr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12z"/><path d="M12 12 2.1 7.1"/><path d="M12 12l9.9-4.9"/></svg>
+          <div class="attr-text">AI Integrations & Automation</div>
+        </div>
+        <div class="attr-item rev d3">
+          <svg class="attr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <div class="attr-text">Open to Internships</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev d2">
+      <div class="glass-card char-card">
+        <div class="char-header">
+          <div class="char-avatar">V</div>
+          <div>
+            <div class="char-name">Vansh Sharma</div>
+            <div class="char-class">Full-Stack Developer</div>
+          </div>
+        </div>
+        <div class="char-stat-row"><span class="csr-label">Institution</span><span class="csr-val">PSIT Kanpur</span></div>
+        <div class="char-stat-row"><span class="csr-label">CGPA</span><span class="csr-val gold">8.9</span></div>
+        <div class="char-stat-row"><span class="csr-label">Primary Stack</span><span class="csr-val">Python / JS / React</span></div>
+        <div class="char-stat-row"><span class="csr-label">Location</span><span class="csr-val">Kanpur, UP</span></div>
+        <div class="char-stat-row"><span class="csr-label">Availability</span><span class="csr-val gold">Available</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <p class="section-eyebrow rev">02 — Arsenal</p>
+  <h2 class="section-title rev d1">Tools of the Trade</h2>
+  <p class="section-sub rev d2">Technologies and languages I use to build production-grade applications.</p>
+
+  <div class="skills-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+    <div class="rev d1 glass-card" style="padding: 2.5rem;">
+      <h3 class="skill-cat-title" style="display:flex;align-items:center;gap:10px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        Core Languages
+      </h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+        <div class="skill-tag">Python</div>
+        <div class="skill-tag">JavaScript</div>
+        <div class="skill-tag">TypeScript</div>
+        <div class="skill-tag">C / C++</div>
+        <div class="skill-tag">HTML5</div>
+        <div class="skill-tag">CSS3</div>
+        <div class="skill-tag">SQL</div>
+      </div>
+    </div>
+
+    <div class="rev d2 glass-card" style="padding: 2.5rem;">
+      <h3 class="skill-cat-title" style="display:flex;align-items:center;gap:10px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+        Frameworks & Libraries
+      </h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+        <div class="skill-tag">React</div>
+        <div class="skill-tag">Node.js</div>
+        <div class="skill-tag">Flask</div>
+        <div class="skill-tag">Tailwind CSS</div>
+        <div class="skill-tag">Vite</div>
+      </div>
+    </div>
+
+    <div class="rev d3 glass-card" style="padding: 2.5rem;">
+      <h3 class="skill-cat-title" style="display:flex;align-items:center;gap:10px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        Cloud & Tools
+      </h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+        <div class="skill-tag">Firebase</div>
+        <div class="skill-tag">GCP</div>
+        <div class="skill-tag">Git / GitHub</div>
+        <div class="skill-tag">Cloudflare</div>
+        <div class="skill-tag">Groq AI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="quests" class="section">
+  <p class="section-eyebrow rev">03 — Quest Log</p>
+  <h2 class="section-title rev d1">Legendary Encounters Conquered</h2>
+  <p class="section-sub rev d2">Systems architected, built, and shipped.</p>
+
+  <!-- QUEST FILTER BAR -->
+  <div class="quest-filter-bar rev d2">
+    <button type="button" class="quest-filter-btn active" aria-pressed="true" onclick="filterQuests('all', this)">All Quests</button>
+    <button type="button" class="quest-filter-btn" aria-pressed="false" onclick="filterQuests('ai-web', this)">AI &amp; SaaS</button>
+    <button type="button" class="quest-filter-btn" aria-pressed="false" onclick="filterQuests('productivity', this)">Productivity</button>
+    <button type="button" class="quest-filter-btn" aria-pressed="false" onclick="filterQuests('systems', this)">Systems &amp; DB</button>
+  </div>
+
+  <div class="quest-list">
+
+    <!-- QUEST 1: CampusConfessions -->
+    <div class="glass-card quest-card rev" data-category="ai-web">
+      <div class="quest-num">
+        <svg class="quest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div class="qn-label">Featured</div>
+      </div>
+      <div class="quest-body">
+        <div class="quest-top">
+          <h3 class="quest-name">CampusConfessions</h3>
+          <span class="quest-badge badge-live">Live</span>
+        </div>
+        <p class="quest-sub">Anonymous Social Platform</p>
+        <p class="quest-desc">A fully anonymous social platform for college students. Features real-time push notifications, AI moderation, voice posts, polls, and emoji reactions. Built as a live PWA with a complete administrative backend to handle active user traffic securely.</p>
+        <div class="quest-pills">
+          <span class="qp">Python/Flask</span><span class="qp">MySQL</span><span class="qp">Firebase FCM</span><span class="qp">AI</span>
+        </div>
+        <div class="quest-links">
+          <a href="https://campusconfessions.in" target="_blank" rel="noopener noreferrer" class="ql primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Live App
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUEST 2: GitGrind -->
+    <div class="glass-card quest-card rev d1" data-category="productivity">
+      <div class="quest-num">
+        <svg class="quest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <div class="qn-label">Active</div>
+      </div>
+      <div class="quest-body">
+        <div class="quest-top">
+          <h3 class="quest-name">GitGrind</h3>
+          <span class="quest-badge badge-wip">In Progress</span>
+        </div>
+        <p class="quest-sub">Developer Productivity Platform</p>
+        <p class="quest-desc">A developer productivity and habit-tracking tool built around GitHub activity. Think Duolingo for coding consistency. It visualizes streaks, commit history, and contribution patterns to keep developers accountable and engaged in their learning journey.</p>
+        <div class="quest-pills">
+          <span class="qp">Python</span><span class="qp">GitHub API</span><span class="qp">Data Viz</span>
+        </div>
+        <div class="quest-links">
+          <a href="https://github.com/GitGrindHQ/gitgrind" target="_blank" rel="noopener noreferrer" class="ql">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            Source Code
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUEST 3: Portfolio Generator -->
+    <div class="glass-card quest-card rev d2" data-category="ai-web">
+      <div class="quest-num">
+        <svg class="quest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        <div class="qn-label">Built</div>
+      </div>
+      <div class="quest-body">
+        <div class="quest-top">
+          <h3 class="quest-name">Portfolio Generator</h3>
+          <span class="quest-badge badge-built">Completed</span>
+        </div>
+        <p class="quest-sub">AI-Powered SaaS</p>
+        <p class="quest-desc">An intuitive tool that generates complete, styled, and ready-to-deploy portfolio websites from a simple user form. Users input their details, skills, and projects, and the system outputs a fully-formed, responsive web portfolio in seconds.</p>
+        <div class="quest-pills">
+          <span class="qp">Python</span><span class="qp">Templating</span><span class="qp">AI</span>
+        </div>
+        <div class="quest-links">
+          <a href="https://portgen.vanshonweb.workers.dev/" target="_blank" rel="noopener noreferrer" class="ql primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Live Site
+          </a>
+          <a href="https://github.com/vansharmaweb/Portfolio-Generator" target="_blank" rel="noopener noreferrer" class="ql">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            Source Code
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUEST 4: UtilityX -->
+    <div class="glass-card quest-card rev d3" data-category="productivity">
+      <div class="quest-num">
+        <svg class="quest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <div class="qn-label">Built</div>
+      </div>
+      <div class="quest-body">
+        <div class="quest-top">
+          <h3 class="quest-name">UtilityX</h3>
+          <span class="quest-badge badge-built">Completed</span>
+        </div>
+        <p class="quest-sub">Multi-purpose Tool Suite</p>
+        <p class="quest-desc">A comprehensive platform offering a suite of essential utilities designed for peak developer and power-user productivity. Built to handle complex transformations, data formatting, and quick lookups directly in the browser with maximum performance.</p>
+        <div class="quest-pills">
+          <span class="qp">Full-Stack</span><span class="qp">UI/UX</span><span class="qp">Performance</span>
+        </div>
+        <div class="quest-links">
+          <a href="https://utilityx.vanshonweb.workers.dev/" target="_blank" rel="noopener noreferrer" class="ql primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Live App
+          </a>
+          <a href="https://github.com/vansharmaweb/UtilityX" target="_blank" rel="noopener noreferrer" class="ql">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            Source Code
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUEST 5: Hospital Management -->
+    <div class="glass-card quest-card rev d4" data-category="systems">
+      <div class="quest-num">
+        <svg class="quest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <div class="qn-label">Built</div>
+      </div>
+      <div class="quest-body">
+        <div class="quest-top">
+          <h3 class="quest-name">Hospital Management System</h3>
+          <span class="quest-badge badge-built">Completed</span>
+        </div>
+        <p class="quest-sub">Database & Architecture</p>
+        <p class="quest-desc">A comprehensive application managing the full lifecycle of a hospital—from patient registration and doctor assignment to billing and discharge workflows. Demonstrates strong relational database design and robust OOP architecture.</p>
+        <div class="quest-pills">
+          <span class="qp">Python</span><span class="qp">SQL</span><span class="qp">OOP</span>
+        </div>
+        <div class="quest-links">
+          <a href="https://github.com/vansharmaweb/Hospital-Management-System" target="_blank" rel="noopener noreferrer" class="ql">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            Source Code
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- SUPPORT -->
+<section id="support" class="section">
+  <svg width="0" height="0" style="position: absolute;">
+    <defs>
+      <linearGradient id="heart-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FF4422" />
+        <stop offset="100%" stop-color="#FF8236" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <div style="display:flex; justify-content:center; width:100%;">
+    <p class="section-eyebrow rev">04 — Support the Quest</p>
+  </div>
+  <h2 class="section-title rev d1" style="text-align: center;">Leave a Heart</h2>
+  <p class="section-sub rev d2" style="text-align: center; margin: 0 auto 3rem;">If you enjoyed exploring my quests and arsenal, leave a heart. Your choice is saved only on this device.</p>
+
+  <div class="glass-card support-card rev d3">
+    <div class="like-button-container">
+      <button class="like-btn" id="like-btn" aria-label="Heart this portfolio" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="likes-counter-wrapper">
+      <span class="likes-count" id="likes-count">Not saved</span>
+      <span class="likes-label">On this device</span>
+      <span class="likes-status-msg" id="likes-status-msg" role="status"></span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section" style="text-align: center;">
+  <div style="display:flex; justify-content:center; width:100%;">
+    <p class="section-eyebrow rev">05 — Let's Connect</p>
+  </div>
+  <h2 class="section-title rev d1">Build Something Epic Together</h2>
+
+  <div class="rev" style="max-width: 600px; margin: 0 auto 4rem;">
+    <p class="section-sub" style="margin: 0 auto 2rem;">I'm actively looking for exciting opportunities, internships, and collaborations. If you have a vision that needs a developer who actually ships, I'd love to hear from you.</p>
+    <a href="mailto:vansharmaweb@gmail.com" class="btn-gold" style="display:inline-flex;">Start a Conversation</a>
+  </div>
+
+  <!-- DIRECT SEND MESSAGE FORM -->
+  <div class="direct-msg-card rev d2" style="max-width: 800px; margin: 0 auto 3.5rem;">
+    <h3 style="font-family:var(--heading); font-size:1.5rem; margin-bottom:0.5rem; color:var(--text1); display:flex; align-items:center; gap:10px;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Write an Email
+    </h3>
+    <p style="font-size:0.85rem; color:var(--text2); margin-bottom:1.8rem;">This opens a draft in your email app. The site doesn’t send or store your message.</p>
+
+    <form id="direct-msg-form" onsubmit="handleDirectMessageSubmit(event)">
+      <div class="direct-msg-grid">
+        <div class="form-group">
+          <label class="form-label" for="msg-name">Your Name</label>
+          <input type="text" id="msg-name" class="form-input" autocomplete="name" maxlength="80" placeholder="e.g. Alex Morgan" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="msg-email">Email Address</label>
+          <input type="email" id="msg-email" class="form-input" autocomplete="email" maxlength="150" placeholder="e.g. alex@example.com" required />
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:1.2rem;">
+        <label class="form-label" for="msg-subject">Subject / Inquiry Type</label>
+        <select id="msg-subject" class="form-select" required>
+          <option value="Internship / Hiring Opportunity">Briefing: Internship / Hiring Opportunity</option>
+          <option value="Project Collaboration">Collaboration: Build Project Together</option>
+          <option value="Freelance Work">Commission: Freelance Software Project</option>
+          <option value="General Inquiry">General Question / Say Hello</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:1.8rem;">
+        <label class="form-label" for="msg-body">Your Message</label>
+        <textarea id="msg-body" class="form-textarea" maxlength="800" placeholder="Tell me about your idea, timeline, or open role..." required></textarea>
+      </div>
+      <button type="submit" id="msg-submit-btn" class="form-submit-btn">
+        <span>Open Email Draft</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+      <div id="msg-form-status" role="status" style="margin-top:1rem;color:var(--text2);"></div>
+    </form>
+  </div>
+
+  <div class="contact-links-grid rev d2" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:2rem; text-align: left;">
+    <div class="clink-col" style="display:flex; flex-direction:column; gap:1.2rem;">
+      <a href="mailto:vansharmaweb@gmail.com" class="glass-card clink">
+        <div class="clink-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div class="clink-meta">
+          <div class="clink-label">Email</div>
+          <div class="clink-val">vansharmaweb@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:8601257128" class="glass-card clink">
+        <div class="clink-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="clink-meta">
+          <div class="clink-label">Phone</div>
+          <div class="clink-val">+91 86012 57128</div>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/vansharmaweb" target="_blank" rel="noopener noreferrer" class="glass-card clink">
+        <div class="clink-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+        <div class="clink-meta">
+          <div class="clink-label">LinkedIn</div>
+          <div class="clink-val">linkedin.com/in/vansharmaweb</div>
+        </div>
+      </a>
+      <a href="https://github.com/vansharmaweb" target="_blank" rel="noopener noreferrer" class="glass-card clink">
+        <div class="clink-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
+        <div class="clink-meta">
+          <div class="clink-label">GitHub</div>
+          <div class="clink-val">github.com/vansharmaweb</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="clink-col" style="display:flex; flex-direction:column; gap:1.2rem;">
+      <a href="https://buymeacoffee.com/vansharmaweb" target="_blank" rel="noopener noreferrer" class="glass-card clink">
+        <div class="clink-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="clink-meta">
+          <div class="clink-label">Buy Me a Coffee</div>
+          <div class="clink-val">buymeacoffee.com/vansharmaweb</div>
+        </div>
+      </a>
+      <a href="https://x.com/vansharmaweb" target="_blank" rel="noopener noreferrer" class="glass-card clink">
+        <div class="clink-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></div>
+        <div class="clink-meta">
+          <div class="clink-label">X (Twitter)</div>
+          <div class="clink-val">x.com/vansharmaweb</div>
+        </div>
+      </a>
+      <a href="https://instagram.com/vansharmaweb" target="_blank" rel="noopener noreferrer" class="glass-card clink">
+        <div class="clink-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <div class="clink-meta">
+          <div class="clink-label">Instagram</div>
+          <div class="clink-val">instagram.com/vansharmaweb</div>
+        </div>
+      </a>
+      <a href="../Vansh-Sharma.pdf" target="_blank" rel="noopener noreferrer" class="glass-card clink">
+        <div class="clink-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+        <div class="clink-meta">
+          <div class="clink-label">Resume</div>
+          <div class="clink-val">View PDF</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="foot-container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; width:100%;">
+    <div class="foot-left" style="display:flex; flex-direction:column; gap:0.5rem; text-align:left;">
+      <span class="foot-copy">© 2026 Vansh Sharma. Built with precision.</span>
+      <div class="foot-links">
+        <a href="https://github.com/vansharmaweb" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/vansharmaweb" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://x.com/vansharmaweb" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://instagram.com/vansharmaweb" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+    <div class="foot-links theme-links" role="navigation" aria-label="Portfolio themes">
+      <a href="../">Main Portfolio</a>
+      <a href="./index.html" aria-current="page">Classic</a>
+      <a href="../release-room/index.html">Release Room</a>
+      <a href="../privacy/index.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ─── FIREFLIES CANVAS ─── */
+(function(){
+  const c = document.getElementById('stars-canvas');
+  const ctx = c.getContext('2d');
+  if (!ctx) return;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  let stars = [];
+  function resize(){c.width=window.innerWidth;c.height=window.innerHeight;}
+  resize();
+  window.addEventListener('resize',resize);
+
+  function init(){
+    stars = [];
+    for(let i=0;i<80;i++){
+      stars.push({
+        x:Math.random()*c.width,
+        y:Math.random()*c.height,
+        r:Math.random()*1.5+0.5,
+        a:Math.random()*Math.PI*2,
+        s:Math.random()*0.5+0.1,
+        glow: Math.random()*0.5+0.2
+      });
+    }
+  }
+  init();
+
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    if (motion.matches || document.hidden) return;
+    stars.forEach(s=>{
+      // Float upwards and sway
+      s.y -= s.s;
+      s.x += Math.sin(s.a) * 0.3;
+      s.a += 0.02;
+
+      // Wrap around
+      if(s.y < -10) {
+        s.y = c.height + 10;
+        s.x = Math.random()*c.width;
+      }
+
+      // Draw firefly core
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(255,184,0,1)`;
+      ctx.fill();
+
+      // Draw glow
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r * 6,0,Math.PI*2);
+      ctx.fillStyle = `rgba(255,184,0,${s.glow * 0.3})`;
+      ctx.fill();
+    });
+    frame = requestAnimationFrame(draw);
+  }
+  function refreshMotion() {
+    cancelAnimationFrame(frame);
+    draw();
+  }
+  motion.addEventListener('change', refreshMotion);
+  document.addEventListener('visibilitychange', refreshMotion);
+  draw();
+})();
+
+/* ─── SKILL BAR ANIMATION ─── */
+const sbObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.querySelectorAll('.skill-item').forEach(item=>{
+      const pct = parseInt(item.dataset.pct||0);
+      const fill = item.querySelector('.skill-fill');
+      if(!fill) return;
+      setTimeout(() => { fill.style.width = pct + '%'; }, 200);
+    });
+    sbObs.unobserve(e.target);
+  });
+},{threshold:0.3});
+document.querySelectorAll('.skills-grid').forEach(el=>sbObs.observe(el));
+
+/* ─── PROGRESS BAR ─── */
+const pbar = document.getElementById('pbar');
+window.addEventListener('scroll',()=>{
+  const pct = window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  pbar.style.width=pct+'%';
+},{passive:true});
+
+/* ─── NAV STUCK ─── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('stuck',window.scrollY>50);
+},{passive:true});
+
+/* ─── SCROLL REVEAL ─── */
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) {
+      e.target.classList.add('vis');
+      revObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1, rootMargin: "0px 0px -50px 0px"});
+document.querySelectorAll('.rev,.revl,.revr').forEach(el=>revObs.observe(el));
+
+/* ─── DEVICE-LOCAL HEART ─── */
+(function() {
+  const button = document.getElementById('like-btn');
+  const label = document.getElementById('likes-count');
+  const status = document.getElementById('likes-status-msg');
+  let liked = false;
+  try { liked = localStorage.getItem('portfolio_liked') === 'true'; } catch {}
+  function paint() {
+    button.classList.toggle('liked', liked);
+    button.setAttribute('aria-pressed', String(liked));
+    label.textContent = liked ? 'Saved' : 'Not saved';
+  }
+  button.addEventListener('click', () => {
+    liked = !liked;
+    paint();
+    try {
+      localStorage.setItem('portfolio_liked', String(liked));
+      status.textContent = liked ? 'Heart saved on this device.' : 'Heart removed.';
+    } catch {
+      status.textContent = liked ? 'Heart saved for this visit only.' : 'Heart removed.';
+    }
+    status.classList.add('visible');
+  });
+  paint();
+})();
+
+/* ─── ENHANCEMENT: ACCENT THEME SWITCHER ─── */
+function setTheme(theme) {
+  const root = document.documentElement;
+  const dots = document.querySelectorAll('.theme-dot');
+  dots.forEach(d => d.classList.toggle('active', d.dataset.theme === theme));
+
+  if (theme === 'emerald') {
+    root.style.setProperty('--gold', '#10B981');
+    root.style.setProperty('--gold2', '#059669');
+    root.style.setProperty('--border2', 'rgba(16, 185, 129, 0.3)');
+    root.style.setProperty('--gold-dim', 'rgba(16, 185, 129, 0.1)');
+    root.style.setProperty('--gold-glow', 'rgba(16, 185, 129, 0.3)');
+  } else if (theme === 'cyan') {
+    root.style.setProperty('--gold', '#00F0FF');
+    root.style.setProperty('--gold2', '#00A3FF');
+    root.style.setProperty('--border2', 'rgba(0, 240, 255, 0.3)');
+    root.style.setProperty('--gold-dim', 'rgba(0, 240, 255, 0.1)');
+    root.style.setProperty('--gold-glow', 'rgba(0, 240, 255, 0.3)');
+  } else if (theme === 'violet') {
+    root.style.setProperty('--gold', '#A855F7');
+    root.style.setProperty('--gold2', '#7C3AED');
+    root.style.setProperty('--border2', 'rgba(168, 85, 247, 0.3)');
+    root.style.setProperty('--gold-dim', 'rgba(168, 85, 247, 0.1)');
+    root.style.setProperty('--gold-glow', 'rgba(168, 85, 247, 0.3)');
+  } else {
+    // Default Gold
+    root.style.setProperty('--gold', '#FFB800');
+    root.style.setProperty('--gold2', '#FF8236');
+    root.style.setProperty('--border2', 'rgba(255, 184, 0, 0.3)');
+    root.style.setProperty('--gold-dim', 'rgba(255, 184, 0, 0.1)');
+    root.style.setProperty('--gold-glow', 'rgba(255, 184, 0, 0.3)');
+  }
+}
+
+/* ─── ENHANCEMENT: QUEST CATEGORY FILTERS ─── */
+function filterQuests(cat, btn) {
+  document.querySelectorAll('.quest-filter-btn').forEach(button => {
+    button.classList.toggle('active', button === btn);
+    button.setAttribute('aria-pressed', String(button === btn));
+  });
+
+  const cards = document.querySelectorAll('.quest-card');
+  cards.forEach(card => {
+    if (cat === 'all' || card.dataset.category === cat) {
+      card.style.display = 'flex';
+      card.style.animation = 'fadeUp 0.4s ease forwards';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+/* ─── CONTACT DRAFT ─── */
+function handleDirectMessageSubmit(event) {
+  event.preventDefault();
+  const name = document.getElementById('msg-name').value.trim();
+  const email = document.getElementById('msg-email').value.trim();
+  const subject = document.getElementById('msg-subject').value;
+  const message = document.getElementById('msg-body').value.trim();
+  const status = document.getElementById('msg-form-status');
+  if (!name || !email || !message) {
+    status.textContent = 'Please enter your name, email address, and a message.';
+    return;
+  }
+  const body = `${message}\n\nFrom: ${name} (${email})`;
+  status.textContent = 'Draft requested. If your email app didn’t open, use the email address below.';
+  window.location.href = `mailto:vansharmaweb@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+</script>
+
+<!-- AI AGENT FLOATING CHATBOT WIDGET -->
+<button type="button" id="ai-chat-trigger" onclick="toggleAIChat()" title="Ask Vansh AI Assistant" hidden>
+  <div class="ai-pulse"></div>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+    <rect x="4" y="8" width="16" height="12" rx="2"/>
+    <path d="M2 14h2M20 14h2"/>
+    <circle cx="9" cy="13" r="1"/>
+    <circle cx="15" cy="13" r="1"/>
+  </svg>
+  <span class="ai-badge-dot"></span>
+</button>
+
+<div id="ai-chat-window">
+  <div class="ai-header">
+    <div class="ai-avatar-box">
+      <div class="ai-avatar">VS</div>
+      <div>
+        <div class="ai-title">Vansh AI Assistant</div>
+        <div class="ai-sub"><span style="display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;"></span> Powered by Groq AI</div>
+      </div>
+    </div>
+    <div class="ai-controls">
+      <button class="ai-btn-icon" id="ai-voice-toggle" onclick="toggleAIVoice()" title="Toggle Voice Output (Speech)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+      <button class="ai-btn-icon" onclick="clearAIChat()" title="Clear Conversation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      </button>
+      <button class="ai-btn-icon" onclick="toggleAIChat()" title="Close Assistant">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ai-messages" id="ai-chat-messages"></div>
+
+  <div class="ai-chips-wrapper">
+    <button type="button" class="ai-chip" onclick="askAIChip('What are your top skills?')">⚡ Top Skills</button>
+    <button type="button" class="ai-chip" onclick="askAIChip('Tell me about your education')">🎓 Education</button>
+    <button type="button" class="ai-chip" onclick="askAIChip('What projects have you built?')">🚀 Projects</button>
+    <button type="button" class="ai-chip" onclick="askAIChip('Are you available for hire?')">💼 Availability</button>
+    <button type="button" class="ai-chip" onclick="askAIChip('How can I contact Vansh?')">✉️ Contact Info</button>
+    <button type="button" class="ai-chip" onclick="askAIChip('Show me your resume link')">📄 Resume</button>
+  </div>
+
+  <form class="ai-input-bar" onsubmit="handleAISubmit(event)">
+    <input type="text" id="ai-input" placeholder="Ask Vansh AI anything..." autocomplete="off" required />
+    <button type="submit" class="ai-send-btn" title="Send Question">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </form>
+</div>
+
+<script>
+/* ─── VANSH PERSONAL GROQ AI ENGINE ─── */
+let aiVoiceEnabled = false;
+let aiConversationHistory = [];
+
+const VANSH_SYSTEM_PROMPT = `You are Vansh AI, the official personal AI digital avatar for Vansh Sharma on his portfolio website.
+Answer questions on Vansh's behalf in a warm, intelligent, enthusiastic developer voice.
+
+ABOUT VANSH SHARMA:
+- Full Name: Vansh Sharma
+- Status: 2nd-Year B.Tech Computer Science & Engineering student at PSIT Kanpur (CGPA: 8.86 / 10).
+- Role & Passion: Full-Stack Developer, Software Engineer, SaaS Innovator building production software.
+- Primary Stack: Python, JavaScript, TypeScript, React, Node.js, Flask, Tailwind CSS, SQL, MySQL, Firebase, GCP, Groq AI.
+- Featured Projects:
+  1. CampusConfessions (Live at https://campusconfessions.in): Anonymous social app with push notifications, AI moderation, voice posts & polls.
+  2. GitGrind: Developer habit tracker & GitHub activity visualizer.
+  3. Portfolio Generator: AI-powered SaaS generating instant portfolios.
+  4. UtilityX: Browser developer utility suite.
+  5. Hospital Management System: OOP & Relational Database architecture.
+- Availability: Open to Summer 2026 internships, full-stack engineer roles, and freelance work.
+- Contact: Email (vansharmaweb@gmail.com), Phone (+91 86012 57128), LinkedIn (https://linkedin.com/in/vansharmaweb), GitHub (https://github.com/vansharmaweb).
+
+STRICT RESPONSE RULES:
+- KEEP REPLIES SHORT & CONCISE (1 to 3 short sentences maximum!).
+- Avoid long paragraphs or wordy explanations.
+- Be direct, crisp, friendly, and energetic.
+- If asked about contacting Vansh, give email (vansharmaweb@gmail.com) or tell them to use the Direct Send Message form below.`;
+
+
+function getGroqApiKey() {
+  if (typeof window.GROQ_API_KEY === 'string' && window.GROQ_API_KEY.trim().startsWith("gsk_") && window.GROQ_API_KEY !== "gsk_your_groq_api_key_here") {
+    return window.GROQ_API_KEY.trim();
+  }
+  try {
+    const lk = localStorage.getItem('groq_api_key');
+    if (lk && lk.trim().startsWith("gsk_") && lk !== "gsk_your_groq_api_key_here") return lk.trim();
+  } catch(e) {}
+  return '';
+}
+
+if (['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
+  const localConfig = document.createElement('script');
+  localConfig.src = '../env.js';
+  localConfig.onload = localConfig.onerror = () => {
+    document.getElementById('ai-chat-trigger').hidden = !getGroqApiKey();
+  };
+  document.head.append(localConfig);
+}
+
+async function fetchGroqAIResponse(userText) {
+  const apiKey = getGroqApiKey();
+
+  if (!apiKey) {
+    return "⚠️ Groq API Key missing in `env.js`. Please check your configuration.";
+  }
+
+  aiConversationHistory.push({ role: 'user', content: userText });
+  const recentHistory = aiConversationHistory.slice(-10);
+
+  const modelToUse = window.AI_MODEL || "qwen/qwen3.8-27b";
+  const systemPromptToUse = window.AI_SYSTEM_PROMPT || VANSH_SYSTEM_PROMPT;
+
+  const payload = {
+    model: modelToUse,
+    messages: [
+      { role: "system", content: systemPromptToUse },
+      ...recentHistory
+    ],
+    temperature: 0.6,
+    max_tokens: 250
+  };
+
+  try {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${apiKey.trim()}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      console.error("Groq API error:", errData);
+      
+      // Fallback model retry if llama-3.3 is busy
+      if (payload.model !== "openai/gpt-oss-120b") {
+        payload.model = "openai/gpt-oss-120b";
+        const retryRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${apiKey.trim()}`, "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (retryRes.ok) {
+          const retryData = await retryRes.json();
+          const reply = retryData.choices[0].message.content;
+          aiConversationHistory.push({ role: 'assistant', content: reply });
+          return reply;
+        }
+      }
+      throw new Error(errData.error?.message || `API error ${res.status}`);
+    }
+
+    const data = await res.json();
+    const reply = data.choices[0].message.content;
+    aiConversationHistory.push({ role: 'assistant', content: reply });
+    return reply;
+  } catch (err) {
+    console.error("Groq API Error:", err);
+    return `⚠️ **Groq API Error**: ${err.message || 'Could not connect to Groq'}. Please check your key in \`env.js\`.`;
+  }
+}
+
+function toggleAIChat() {
+  const win = document.getElementById('ai-chat-window');
+  if (!win) return;
+  const isOpen = win.classList.toggle('open');
+
+  if (isOpen) {
+    const msgs = document.getElementById('ai-chat-messages');
+    if (msgs && msgs.children.length === 0) {
+      appendAIMessage("bot", "Hi! 👋 I'm Vansh's Groq-powered AI Assistant. How can I help you today?");
+    }
+    setTimeout(() => {
+      const inputEl = document.getElementById('ai-input');
+      if (inputEl) inputEl.focus();
+    }, 300);
+  }
+}
+
+function toggleAIVoice() {
+  aiVoiceEnabled = !aiVoiceEnabled;
+  const btn = document.getElementById('ai-voice-toggle');
+  if (btn) {
+    btn.classList.toggle('active', aiVoiceEnabled);
+    btn.title = aiVoiceEnabled ? 'Voice Output Enabled' : 'Voice Output Disabled';
+  }
+
+  if (aiVoiceEnabled && 'speechSynthesis' in window) {
+    const utter = new SpeechSynthesisUtterance("Voice output activated.");
+    utter.rate = 1.0;
+    window.speechSynthesis.speak(utter);
+  }
+}
+
+function clearAIChat() {
+  const msgs = document.getElementById('ai-chat-messages');
+  if (msgs) msgs.innerHTML = '';
+  aiConversationHistory = [];
+  appendAIMessage("bot", "Conversation reset! How can I assist you now?");
+}
+
+function askAIChip(question) {
+  const inputEl = document.getElementById('ai-input');
+  if (inputEl) {
+    inputEl.value = question;
+    handleAISubmit(null);
+  }
+}
+
+async function handleAISubmit(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const inputEl = document.getElementById('ai-input');
+  if (!inputEl) return;
+  const text = inputEl.value.trim();
+  if (!text) return;
+
+  // 1. Render user message
+  appendAIMessage("user", text);
+  inputEl.value = '';
+
+  // 2. Render typing indicator
+  const msgsContainer = document.getElementById('ai-chat-messages');
+  if (!msgsContainer) return;
+
+  const typingEl = document.createElement('div');
+  typingEl.className = 'ai-msg bot';
+  typingEl.id = 'ai-typing-active';
+  typingEl.innerHTML = `
+    <div class="ai-avatar" style="width:30px;height:30px;font-size:0.8rem;flex-shrink:0;">VS</div>
+    <div class="ai-msg-bubble">
+      <div class="ai-typing-indicator"><span></span><span></span><span></span></div>
+    </div>
+  `;
+  msgsContainer.appendChild(typingEl);
+  msgsContainer.scrollTop = msgsContainer.scrollHeight;
+
+  // 3. Fetch AI response from Groq API
+  const response = await fetchGroqAIResponse(text);
+
+  // 4. Remove typing indicator & render response
+  const activeTyping = document.getElementById('ai-typing-active');
+  if (activeTyping) activeTyping.remove();
+
+  appendAIMessage("bot", response);
+
+  // 5. Speech output if enabled
+  if (aiVoiceEnabled && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+      const cleanText = response.replace(/[*•#]/g, '');
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.rate = 1.0;
+      window.speechSynthesis.speak(utter);
+    } catch (err) {
+      console.warn("Speech Synthesis warning:", err);
+    }
+  }
+}
+
+function appendAIMessage(sender, text) {
+  const msgsContainer = document.getElementById('ai-chat-messages');
+  if (!msgsContainer) return;
+
+  const msgEl = document.createElement('div');
+  msgEl.className = `ai-msg ${sender}`;
+
+  const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  if (sender === 'bot') {
+    msgEl.innerHTML = `
+      <div class="ai-avatar" style="width:32px;height:32px;font-size:0.85rem;flex-shrink:0;">VS</div>
+      <div style="max-width:calc(100% - 42px);">
+        <div class="ai-msg-bubble"></div>
+        <span class="ai-time">${timeStr}</span>
+      </div>
+    `;
+  } else {
+    msgEl.innerHTML = `
+      <div style="max-width:100%;">
+        <div class="ai-msg-bubble"></div>
+        <span class="ai-time">${timeStr}</span>
+      </div>
+    `;
+  }
+
+  msgEl.querySelector('.ai-msg-bubble').textContent = text;
+  msgsContainer.appendChild(msgEl);
+  msgsContainer.scrollTop = msgsContainer.scrollHeight;
+}
+</script>
+<script>
+
+  // ─── MOBILE DRAWER TOGGLE ───
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+  const mobileClose = document.getElementById('mobile-drawer-close');
+  const background = document.querySelectorAll('#nav, #main, footer, .skip-link, #ai-chat-trigger, #ai-chat-window');
+
+  function openMobileDrawer() {
+    mobileDrawer.inert = false;
+    mobileDrawer.classList.add('open');
+    mobileBackdrop.classList.add('open');
+    mobileBtn.setAttribute('aria-expanded', 'true');
+    background.forEach(element => element.inert = true);
+    document.body.style.overflow = 'hidden';
+    mobileClose.focus();
+  }
+
+  function closeMobileDrawer(returnFocus = true) {
+    mobileDrawer.classList.remove('open');
+    mobileDrawer.inert = true;
+    mobileBackdrop.classList.remove('open');
+    mobileBtn.setAttribute('aria-expanded', 'false');
+    background.forEach(element => element.inert = false);
+    document.body.style.overflow = '';
+    if (returnFocus) mobileBtn.focus();
+  }
+
+  mobileBtn.addEventListener('click', openMobileDrawer);
+  mobileClose.addEventListener('click', () => closeMobileDrawer());
+  mobileBackdrop.addEventListener('click', () => closeMobileDrawer());
+  window.matchMedia('(min-width:901px)').addEventListener('change', event => {
+    if (event.matches && mobileDrawer.classList.contains('open')) closeMobileDrawer(false);
+  });
+  mobileDrawer.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeMobileDrawer();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = [...mobileDrawer.querySelectorAll('a[href], button')].filter(item => item.getClientRects().length);
+    const first = items[0], last = items.at(-1);
+    if ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first)?.focus();
+    }
+  });
+  mobileDrawer.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => {
+      closeMobileDrawer(false);
+      const target = document.getElementById(link.hash.slice(1));
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    });
+  });
+
+</script>
+</body>
+</html>

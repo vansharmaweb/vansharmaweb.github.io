@@ -5,6 +5,8 @@ config.js
 *.env
 *.local
 scratch/
+dist/
+node_modules/
 
 # Temporary files and backups
 *.backup.html
