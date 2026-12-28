@@ -8,8 +8,8 @@ const read = file => readFileSync(new URL(file, output), 'utf8')
 const exists = file => existsSync(new URL(file, output))
 const home = read('index.html')
 const domain = `https://${readFileSync(new URL('../CNAME', import.meta.url), 'utf8').trim()}`
-const routes = ['work', 'field-notes', 'blog', 'about', 'unreleased', 'contact', 'privacy', 'release-room', 'vajranet-offline']
-const errors = [['404.html', 'Page not found'], ['classic/404.html', 'Quest not found'], ['release-room/404.html', 'Not in this issue']]
+const removedRoutes = ['work', 'field-notes', 'blog', 'about', 'unreleased', 'contact', 'privacy', 'release-room', 'vajranet-offline']
+const errors = [['404.html', 'Page not found'], ['classic/404.html', 'Quest not found']]
 
 assert.ok(exists('Vansh-Sharma.pdf'), 'Résumé is missing')
 assert.ok(exists('favicon.svg'), 'Favicon is missing')
@@ -19,8 +19,12 @@ assert.equal(card.readUInt32BE(20), 630, 'Share card height is incorrect')
 for (const file of ['env.js', 'env.example.js', 'src/App.tsx', 'scripts/check-build.mjs', 'README.md']) {
   assert.ok(!exists(file), `Repository-only file must never ship: ${file}`)
 }
+for (const route of removedRoutes) {
+  assert.ok(!exists(`${route}/index.html`), `Removed page must not ship: ${route}/index.html`)
+}
+assert.ok(!exists('release-room/404.html'), 'Removed 404 page must not ship: release-room/404.html')
 
-for (const file of ['index.html', ...errors.map(([file]) => file), ...routes.map(route => `${route}/index.html`)]) {
+for (const file of ['index.html', ...errors.map(([file]) => file)]) {
   const html = read(file)
   assert.match(html, /id="root"/, `${file} lacks an application mount`)
   const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)]
@@ -34,14 +38,11 @@ for (const [file, title] of errors) {
   assert.ok(html.includes(`<title>${title} | Vansh Sharma</title>`), `${file} has the wrong title`)
   assert.ok(html.includes('name="robots" content="noindex'), `${file} should not be indexed`)
 }
-assert.ok(read('privacy/index.html').includes('Classic visitor and heart counts'), 'Privacy metadata is missing')
-for (const route of ['work', 'field-notes']) {
-  assert.deepEqual(readdirSync(new URL(`${route}/`, output)), ['index.html'], `${route} should not have nested pages`)
-}
 
 const classic = read('classic/index.html')
 assert.ok(classic.includes('Legendary Encounters Conquered'), 'The original Classic layout is missing')
-assert.ok(classic.includes('href="../release-room/index.html"'), 'Classic is missing its Release Room link')
+assert.ok(!classic.includes('release-room'), 'Classic must not link to Release Room')
+assert.ok(!classic.includes('../privacy/index.html'), 'Classic must not link to removed Privacy page')
 assert.ok(classic.includes('href="../Vansh-Sharma.pdf"'), 'Classic is missing its résumé link')
 assert.ok(classic.includes('aria-label="Portfolio themes"'), 'Classic is missing its theme navigation')
 assert.ok(classic.includes('name="robots" content="noindex'), 'Classic is an alternate view and should not be indexed')
@@ -106,7 +107,7 @@ if (live) {
   assert.ok(home.includes(`property="og:image" content="${domain}/social-card.png"`))
   assert.ok(home.includes('"@type":"Person"'))
   assert.doesNotMatch(home, /name="robots" content="noindex/)
-  assert.ok(read('sitemap.xml').includes(`${domain}/privacy/`))
+  assert.ok(read('sitemap.xml').includes(`${domain}/`))
   for (const [, url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const location = new URL(url)
     assert.equal(location.origin, domain)

@@ -68,7 +68,7 @@
 }
 
 @layer base {
-  body { margin: 0; background: #19151c; }
+  body { margin: 0; background: #f5f3ef; }
   button { cursor: pointer; }
   :where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   :target { scroll-margin-top: 1rem; }

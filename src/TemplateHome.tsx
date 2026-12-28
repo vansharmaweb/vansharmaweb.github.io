@@ -6,7 +6,6 @@ type Work = {
   category: string
   description: string
   stack: string[]
-  page: string
   url?: string
   source?: string
 }
@@ -47,7 +46,6 @@ const out = { target: '_blank', rel: 'noreferrer' }
 const themes = [
   ['main', '', 'Main Portfolio'],
   ['classic', 'classic/index.html', 'Classic'],
-  ['release-room', 'release-room/index.html', 'Release Room'],
 ] as const
 
 export function PortfolioThemeNav({ base, current, linkClass }: { base: string; current?: string; linkClass: string }) {
@@ -258,7 +256,6 @@ export default function TemplateHome({ work, milestones, socials, resume, email,
         <a href={base} aria-label="Vansh Sharma home" className="flex min-h-11 items-center font-mono text-[39px] leading-none font-medium tracking-[-.12em]">vs</a>
         <div className="flex flex-wrap gap-x-4 sm:gap-x-8">
           {links.map(([id, name]) => <a className={`${textLink} tracking-[.10em] sm:tracking-[.15em]`} key={id} href={`#${id}`}>{name}</a>)}
-          <a className={`${textLink} tracking-[.10em] sm:tracking-[.15em]`} href={`${base}blog/`}>Blog</a>
         </div>
       </nav>
     </header>
@@ -278,28 +275,25 @@ export default function TemplateHome({ work, milestones, socials, resume, email,
       </section>
       <SkillsSection/>
       <section id="work" className={`${wrap} py-13 sm:py-18`}>
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1"><h2 className={heading}>Things I worked on.</h2><a href={`${base}work/`} className={textLink}>Project index <SmallIcon name="External"/></a></div>
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1"><h2 className={heading}>Things I worked on.</h2></div>
         <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {work.map((project, index) => <article key={project.id} className="template-rise flex min-w-0 flex-col rounded-[4px] border border-[#e4e1d8] bg-white p-5 motion-safe:transition-shadow hover:shadow-[0_12px_30px_#2e355d14] sm:p-6">
             <p className={`${label} text-[#a63c2b]`}>{String(index + 1).padStart(2, '0')} / {project.category}</p>
-            <h3 className="mt-3 break-words font-display text-2xl leading-tight font-bold"><a href={project.page} className="hover:text-[#a63c2b] hover:underline">{project.name}</a></h3>
+            <h3 className="mt-3 break-words font-display text-2xl leading-tight font-bold"><a href={project.url ?? project.source} {...out} className="hover:text-[#a63c2b] hover:underline">{project.name}</a></h3>
             <p className="mt-3 text-[15px] leading-relaxed text-[#48506e]">{project.description}</p>
             <ul aria-label="Technology" className="mb-4 mt-4 flex flex-wrap gap-2">{project.stack.map(tech => <li className="rounded-sm bg-[#f1efe9] px-2 py-1 text-xs font-medium text-[#394164]" key={tech}>{tech}</li>)}</ul>
             <div className="mt-auto flex flex-wrap gap-x-4 border-t border-[#e8e5dd] pt-1.5">
-              <a href={project.page} className={textLink}>Read more <SmallIcon name="External"/></a>
-              {project.url && <a href={project.url} {...out} className={textLink}>Visit project</a>}
+              {project.url && <a href={project.url} {...out} className={textLink}>Visit project <SmallIcon name="External"/></a>}
               {project.source && <a href={project.source} {...out} className={textLink}>Source</a>}
             </div>
           </article>)}
-          <article className="template-rise flex min-w-0 flex-col rounded-[4px] border border-dashed border-[#b9b6a9] bg-[#eeece5] p-5 sm:p-6"><p className={`${label} text-[#a63c2b]`}>06 / In the works</p><h3 className="mt-3 font-display text-2xl font-bold">Unreleased.</h3><p className="my-3 text-[15px] leading-relaxed text-[#48506e]">A few ideas are still on the workbench. For once, the missing screenshots are intentional.</p><a href={`${base}unreleased/`} className={`${textLink} mt-auto`}>Open the notebook <SmallIcon name="External"/></a></article>
+          <article className="template-rise flex min-w-0 flex-col rounded-[4px] border border-dashed border-[#b9b6a9] bg-[#eeece5] p-5 sm:p-6"><p className={`${label} text-[#a63c2b]`}>06 / In the works</p><h3 className="mt-3 font-display text-2xl font-bold">Unreleased.</h3><p className="my-3 text-[15px] leading-relaxed text-[#48506e]">A few ideas are still on the workbench. For once, the missing screenshots are intentional.</p><a href="#contact" className={`${textLink} mt-auto`}>Have an idea? Reach out</a></article>
         </div>
-        <div className="mt-5 flex flex-wrap gap-x-6"><a href={`${base}field-notes/`} className={textLink}>Read the field notes <SmallIcon name="External"/></a><a href={`${base}vajranet-offline/`} className={textLink}>Check on the VajraNet backend <SmallIcon name="External"/></a></div>
       </section>
       <section id="experience" className="border-y border-[#e0dfd9] bg-white bg-[linear-gradient(#dedfe6_1px,transparent_1px),linear-gradient(90deg,#dedfe6_1px,transparent_1px)] bg-size-[50px_50px]">
-        <div className={wrap}>
+        <div className={`${wrap} pb-12 sm:pb-16`}>
           <h2 className={`${heading} pt-13 pb-8 text-center sm:pt-18 sm:pb-10`}>How I got here.</h2>
           <Timeline milestones={milestones}/>
-          <div className="flex justify-center pt-5 pb-10"><a href={`${base}about/`} className={`${textLink} bg-white px-3`}>More about me & the Notepad demo <SmallIcon name="External"/></a></div>
         </div>
       </section>
       <section id="contact" className={`${wrap} py-13 sm:py-18`}>
@@ -318,7 +312,7 @@ export default function TemplateHome({ work, milestones, socials, resume, email,
     <footer className="border-t border-[#dedad2] bg-white">
       <div className={`${wrap} flex flex-wrap items-center justify-between gap-x-5 gap-y-1 py-3 text-sm text-[#48506e]`}>
         <p>© {new Date().getFullYear()} Vansh Sharma · Layout inspired by <a className="underline underline-offset-4" href="https://www.tim-gesemann.dev/" {...out}>Tim Gesemann</a></p>
-        <div className="flex flex-wrap gap-x-5"><PortfolioThemeNav base={base} current="main" linkClass={textLink}/><a className={textLink} href={`${base}privacy/`}>Privacy</a><a className={textLink} href={resume} {...out}>Résumé</a><a className={`${textLink} font-mono text-[#48506e] hover:text-[#a63c2b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a63c2b]`} href="https://vanshvault.pages.dev/" aria-label="Psst… visit Vansh’s vault">Psst…</a></div>
+        <div className="flex flex-wrap gap-x-5"><PortfolioThemeNav base={base} current="main" linkClass={textLink}/><a className={textLink} href={resume} {...out}>Résumé</a><a className={`${textLink} font-mono text-[#48506e] hover:text-[#a63c2b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a63c2b]`} href="https://vanshvault.pages.dev/" aria-label="Psst… visit Vansh’s vault">Psst…</a></div>
       </div>
     </footer>
   </div>

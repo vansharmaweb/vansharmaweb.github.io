@@ -1,6 +1,6 @@
 # Vansh Sharma — Portfolio
 
-The main portfolio lives at `/`, with projects at `/work/`, field notes at `/field-notes/`, and the blog at `/blog/`. The Release Room is at `/release-room/`, the original portfolio is at `/classic/`, and earlier concepts are at `/?concepts`.
+The main portfolio lives at `/`, and the original Classic portfolio is at `/classic/`. Each theme has its own custom 404 page (`/404.html` and `/classic/404.html`).
 
 🌐 **Live Website:** [https://vansharma.is-a.dev](https://vansharma.is-a.dev)  
 📄 **Resume:** [Vansh-Sharma.pdf](public/Vansh-Sharma.pdf)

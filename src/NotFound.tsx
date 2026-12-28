@@ -25,18 +25,6 @@ const themes = {
     path: 'classic/index.html',
     art: 'm92 18 44 17v36c0 27-25 45-44 54-19-9-44-27-44-54V35l44-17Zm-16 37 32 32m0-32L76 87M30 47h10m104 0h10M26 82h12m108 0h12',
   },
-  'release-room': {
-    surface: 'bg-room text-cream',
-    accent: 'text-roseprint',
-    border: 'border-rule',
-    button: 'bg-roseprint text-room hover:bg-cream',
-    label: 'Release Room / Missing from the archive',
-    title: 'Not in this issue.',
-    description: 'There’s no release at this address. The latest issue and the project index are still on the shelf.',
-    link: 'Back to the Release Room',
-    path: 'release-room/index.html',
-    art: 'M44 26h91v93H44zM55 42h70M55 53h70M55 70h30v32H55zm43 0h27m-27 11h27m-27 11h27M39 36H28v88h96m20-72 12-10m-12 0 12 10',
-  },
 } as const
 
 export type ErrorTheme = keyof typeof themes
@@ -54,7 +42,7 @@ export default function NotFound({ theme, base }: { theme: ErrorTheme; base: str
           <p className="mt-4 max-w-[47ch] text-base leading-relaxed">{page.description}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2">
             <a className={`inline-flex min-h-12 items-center rounded px-4 text-sm font-bold ${page.button}`} href={`${base}${page.path}`}>{page.link}</a>
-            <a className={link} href={`${base}work/`}>Browse projects <span aria-hidden="true" className="ml-2">→</span></a>
+            <a className={link} href={`${base}${theme === 'classic' ? 'classic/#quests' : '#work'}`}>Browse projects <span aria-hidden="true" className="ml-2">→</span></a>
           </div>
         </div>
         <svg aria-hidden="true" viewBox="0 0 184 140" className={`w-full max-w-64 justify-self-center ${page.accent}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -65,7 +53,7 @@ export default function NotFound({ theme, base }: { theme: ErrorTheme; base: str
     </main>
     <footer className={`mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-5 border-t px-6 py-3 sm:px-10 ${page.border}`}>
       <PortfolioThemeNav base={base} linkClass={link}/>
-      <a className={link} href={`${base}contact/`}>Contact</a>
+      <a className={link} href={`${base}${theme === 'classic' ? 'classic/#contact' : '#contact'}`}>Contact</a>
     </footer>
   </div>
 }

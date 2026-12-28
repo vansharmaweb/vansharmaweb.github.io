@@ -96,7 +96,7 @@ function portfolioPages(live: boolean): Plugin {
           this.error('The portfolio HTML shell was not generated.')
         }
         const domain = `https://${fs.readFileSync(new URL('./CNAME', import.meta.url), 'utf8').trim()}`
-        const indexable = ['', 'work', 'field-notes', 'about', 'contact', 'privacy']
+        const indexable = ['']
         const urlFor = (route: string) => `${domain}/${route ? `${route}/` : ''}`
         const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         const addMetadata = (source: string, route: string) => {
